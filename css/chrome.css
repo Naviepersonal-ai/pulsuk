@@ -1,0 +1,217 @@
+/* Header, language switch, menu, and the woven change of language. */
+
+/* ------------------------------------------------------------------ header */
+.header {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header); display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.6rem);
+  padding-inline: var(--gutter); transition: transform .5s var(--out);
+}
+.header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paper); box-shadow: 0 1px 0 var(--line); opacity: 0; transition: opacity .35s ease; }
+.header.is-solid::before { opacity: 1; }
+.header.is-away { transform: translateY(-102%); transition-duration: .35s; }
+/* Without its background the header shows a larger logo, which hangs out below. */
+.header.is-away:not(.is-solid) { transform: translateY(-150%); }
+.header.is-riding { transition: none; }
+.brand { display: block; margin-right: auto; text-decoration: none; transform-origin: 0 0; transform: translateY(.9rem) scale(1.5); transition: transform .6s var(--out); }
+.header.is-solid .brand { transform: none; }
+.header nav { --gap: clamp(1.1rem, 2.1vw, 2.3rem); align-self: stretch; display: flex; align-items: center; gap: var(--gap); font-size: var(--size-small); }
+.header nav a { position: relative; text-decoration: none; padding: .7em 0; font-weight: 500; white-space: nowrap; }
+.header nav a::before { content: ''; position: absolute; inset: 0 calc(var(--gap) / -2); }        /* short words get a finger's width too: each link reaches to the middle of the gap */
+.header nav a::after { content: ''; position: absolute; inset: auto 0 .45em; height: 2px; background: var(--silk); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .35s var(--out); }
+.header nav a[aria-current]::after { transform: scaleX(1); transform-origin: 0 50%; }
+@media (hover: hover) and (pointer: fine) { .header nav a:hover::after { transform: scaleX(1); transform-origin: 0 50%; } }
+
+/* "Book a time" is a piece of crimson cloth, sewn on at the upper edge of the window and cut in little teeth below. Under a mouse it
+   comes down a little and shows its checked hem, and on the booking page it stays like that. A press pulls it, and then the booking
+   page comes down behind it (see "from page to page"). */
+:root { --teeth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' preserveAspectRatio='none'%3E%3Cpath d='M0 0h8v1L4 6 0 1z'/%3E%3C/svg%3E"); }
+.header .nav-book { align-self: stretch; display: grid; place-items: center; padding: 0 1.05em; color: #fff; isolation: isolate; filter: drop-shadow(0 1px 1.5px rgb(42 14 38 / .22)); transform-origin: 50% 0; transition: transform .45s var(--out); }
+.header .nav-book::before {
+  inset: -1.5rem 0 .55rem; z-index: -1; transition: background-size .45s var(--out);
+  background: linear-gradient(90deg, transparent 20%, var(--bone) 0 80%, transparent 0) 0 2rem / 9px 1.5px round no-repeat, linear-gradient(90deg, var(--check)) 0 100% / 0 10px no-repeat, var(--silk);
+  -webkit-mask: var(--teeth) 0 100% / 8px 7px round no-repeat, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 6px) no-repeat; mask: var(--teeth) 0 100% / 8px 7px round no-repeat, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 6px) no-repeat;
+}
+.header .nav-book::after { content: none; }
+.header .nav-book[aria-current] { transform: translateY(.4rem); }
+.header .nav-book:is([aria-current], :active)::before { background-size: 9px 1.5px, 100% 10px, auto; }
+@media (hover: hover) and (pointer: fine) { .header .nav-book:hover { transform: translateY(.4rem); } .header .nav-book:hover::before { background-size: 9px 1.5px, 100% 10px, auto; } }
+.header .nav-book:active { transform: translateY(.6rem) scale(.97); transition-duration: .12s; }
+.header .nav-book:focus-visible { outline: none; }
+.header .nav-book:focus-visible::after { content: ''; inset: calc(50% - 1.05rem) .35rem auto; height: 2.1rem; border: 2px solid #fff; border-radius: 2px; background: none; transform: none; }
+
+/* ------------------------------------------------------------------ the emblem from the Pulsuk box */
+/* The drawing is made of hairlines, so small sizes get a thin outline to keep them readable. */
+.mark { width: 3.7rem; height: auto; fill: currentColor; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; overflow: visible; flex: none; }
+.mark g { transition: transform .7s var(--out); transform-box: view-box; }
+.mark-left { transform-origin: 108px 250px; }
+.mark-right { transform-origin: 260px 250px; }
+.mark-ball { transform-origin: 184px 214px; }
+.mark-flame { transform-origin: 166px 122px; }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .mark-left { transform: rotate(7deg) translateX(5px); }
+  .brand:hover .mark-right { transform: rotate(-7deg) translateX(-5px); }
+  .brand:hover .mark-ball { transform: scale(.95, 1.05); }
+  .brand:hover .mark-flame { transform: scale(1, 1.14) rotate(-3deg); }
+}
+
+/* ------------------------------------------------------------------ language switch
+   js/switch.js moves the ball. Its outline is an ellipse cut out of a second, coloured copy of the pill,
+   so each word changes colour exactly where the cloth passes over it. */
+.switch { --w: 6.5rem; --h: 2.6rem; position: relative; flex: none; width: var(--w); height: var(--h); border-radius: var(--h); touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; }
+@media (forced-colors: active) { .switch { forced-color-adjust: none; } }
+.switch::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgb(255 255 255 / .82); box-shadow: inset 0 0 0 1.5px rgb(42 14 38 / .24); transition: box-shadow .25s ease; }
+.switch::after { content: ''; position: absolute; inset: -.3rem -.2rem; }
+.switch-words { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; text-align: center; font: 600 .95rem/1 var(--text); letter-spacing: 0; }
+.switch-words > :first-child { padding-left: .15rem; }
+.switch-words > :last-child { padding-right: .15rem; }
+.switch-cloth { position: absolute; inset: -.35rem 0; color: var(--dye-ink, #fff); clip-path: ellipse(1.16rem 1.16rem at 1.62rem 50%);
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / .2) 0 1px, transparent 1px 7px), repeating-linear-gradient(rgb(63 13 54 / .34) 0 1.5px, transparent 1.5px 7px), var(--dye, var(--silk)); }
+html[lang="en"] .switch:not(.is-live) .switch-cloth { clip-path: ellipse(1.16rem 1.16rem at calc(100% - 1.62rem) 50%); }
+.switch-handle { position: absolute; left: 0; top: 0; width: .56rem; height: 1.22rem; margin: -1.05rem 0 0 -.28rem; fill: var(--dye-deep, var(--silk-deep)); transform: translate(1.62rem, .14rem); transform-origin: 50% 100%; overflow: visible; }
+html[lang="en"] .switch:not(.is-live) .switch-handle { transform: translate(calc(var(--w) - 1.62rem), .14rem); }
+.switch-steam { position: absolute; left: 0; top: 0; width: 3rem; height: 2.6rem; margin: -3rem 0 0 -1.5rem; fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-linecap: round; opacity: 0; pointer-events: none; overflow: visible; }
+.switch-steam.is-on { opacity: 1; }
+.switch-steam path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.switch-steam.is-on path { animation: puff 1s var(--out) both; }
+.switch-steam.is-on path:nth-child(2) { animation-delay: .07s; }
+.switch-steam.is-on path:nth-child(3) { animation-delay: .15s; }
+@keyframes puff { 0% { stroke-dashoffset: 1; opacity: 0; transform: translateY(8px); } 30% { opacity: .55; } 60% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -.9; opacity: 0; transform: translateY(-9px); } }
+@media (hover: hover) and (pointer: fine) { .switch:hover::before { box-shadow: inset 0 0 0 1.5px var(--ink); } }
+
+/* ------------------------------------------------------------------ menu */
+.burger { display: none; width: 2.9rem; height: 2.9rem; margin-right: -.7rem; position: relative; }
+.burger::before, .burger::after { content: ''; position: absolute; left: .7rem; right: .7rem; height: 2px; background: currentColor; transition: transform .3s var(--out); }
+.burger::before { top: 1.18rem; }
+.burger::after { bottom: 1.18rem; right: 1.15rem; }
+.burger:active::after { transform: translateX(.45rem); }
+/* Behind an open menu or product the page stays where it is. The room of a scrollbar is kept, so nothing moves sideways. */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; background: var(--plum); color: var(--bone); overflow-y: auto; overscroll-behavior: contain; }
+.menu:focus { outline: none; }
+.menu :focus-visible { outline-color: var(--gold); }
+.menu::backdrop { background: rgb(10 6 8 / .4); animation: menu-dim .3s ease; }
+.menu.is-closing::backdrop { background: transparent; animation: menu-light .32s ease; }
+@keyframes menu-dim { from { background: transparent; } }
+@keyframes menu-light { from { background: rgb(10 6 8 / .4); } }
+.menu[open] { display: flex; flex-direction: column; animation: menu-in .62s cubic-bezier(.32, .72, 0, 1); }
+.menu.is-closing { animation: menu-out .32s cubic-bezier(.32, .72, 0, 1) forwards; }
+@keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes menu-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
+.menu::after { content: ''; order: 9; flex: none; height: .8rem; background: linear-gradient(90deg, var(--check)); background-size: 15rem 100%; }
+.menu-top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header); padding: .6rem var(--gutter); }
+.menu-close { width: 2.9rem; height: 2.9rem; margin-right: -.7rem; position: relative; }
+.menu-close::before, .menu-close::after { content: ''; position: absolute; inset: calc(50% - 1px) .65rem auto; height: 2px; background: currentColor; transform: rotate(45deg); }
+.menu-close::after { transform: rotate(-45deg); }
+.menu ul { list-style: none; padding: 1.5rem var(--gutter) 2.5rem; margin-block: auto; display: grid; }
+/* As large as fits, so that the whole menu is in view on a low window too. */
+.menu li a { display: block; overflow: clip; font: 300 clamp(1.5rem, min(9.6vw, (100vh - 14.8rem) / 16.7), 3.4rem)/1.28 var(--display); font-size: clamp(1.5rem, min(9.6vw, (100dvh - 14.8rem) / 16.7), 3.4rem); text-decoration: none; }
+/* "Book a time" is a strip of the same cloth as the tab, laid across the menu. */
+.menu li .menu-book {
+  margin: .5rem calc(var(--gutter) * -1) 0; padding: 0 var(--gutter); color: #fff; animation: menu-cloth .7s var(--out) .38s both;
+  background: linear-gradient(90deg, transparent 20%, var(--bone) 0 80%, transparent 0) 0 .4rem / 9px 1.5px round no-repeat, linear-gradient(90deg, var(--check)) 0 100% / 0 11px no-repeat, var(--silk); transition: background-size .45s var(--out);
+  -webkit-mask: var(--teeth) 0 100% / 8px 7px round no-repeat, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 6px) no-repeat; mask: var(--teeth) 0 100% / 8px 7px round no-repeat, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 6px) no-repeat;
+}
+.menu li .menu-book:is([aria-current], :active) { background-size: 9px 1.5px, 100% 11px, auto; }
+.menu li .menu-book:focus-visible { outline-color: #fff; outline-offset: -.8rem; }
+@keyframes menu-cloth { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Only the word moves. The link itself is in place from the start, so a quick finger never misses it. */
+.menu-word { display: block; padding: .28em 0; animation: menu-item .8s var(--out) both; animation-delay: calc(.1s + var(--i) * .055s); }
+@keyframes menu-item { from { transform: translateY(105%) rotate(4deg); } to { transform: none; } }
+.menu-foot { padding: 0 var(--gutter) 1.6rem; display: flex; gap: 1.75rem; }
+.menu-foot a { text-decoration: none; padding-block: .6rem; font-weight: 500; }
+.menu :is(li, .menu-foot) a { transition: color .2s ease; }
+@media (hover: hover) and (pointer: fine) { .menu :is(li, .menu-foot) a:not(.menu-book):hover { color: var(--gold); } .menu li .menu-book:hover { background-size: 9px 1.5px, 100% 11px, auto; } }
+.menu .switch::before { background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1.5px rgb(246 236 230 / .5); }
+.menu .switch-handle { fill: var(--dye, #e2467a); }
+.menu .switch-steam { stroke: var(--bone); }
+
+/* ------------------------------------------------------------------ open or closed */
+.status { display: inline-flex; align-items: center; gap: .55em; font-size: var(--size-small); white-space: nowrap; }
+.status::before { content: ''; width: .6em; height: .6em; border-radius: 50%; background: var(--gold); flex: none; }
+.status[data-status="open"]::before { background: #2f9e6b; animation: throb 2.4s var(--in-out) infinite; }
+
+@media (max-width: 106.1875em) { .header .status { display: none; } }
+@media (max-width: 79.9375em) { .header nav { --gap: 1.1rem; } }
+/* Not enough room for nine links in English: the menu button takes over, and the tab stays. js/app.js knows this width too. */
+@media (max-width: 72.4375em) {
+  .header nav a:not(.nav-book) { display: none; }
+  .burger { display: block; }
+}
+@media (max-width: 62.4375em) {
+  .header { gap: 1.1rem; }
+  .brand { transform: translateY(.45rem) scale(1.22); }
+}
+/* On a phone the tab hangs half way between the emblem, which is drawn larger at the top of the page, and the switch. */
+@media (max-width: 34.9375em) { .header { gap: .7rem; } .header nav { margin: 0 auto 0 .8rem; } .header .nav-book { padding-inline: .75rem; } }
+/* Small phones: the tab only says "Book", and on the very smallest it is in the menu alone. */
+@media (max-width: 25.4375em) { .header .en .nav-more { display: none; } }
+@media (max-width: 22.9375em) { .header .th .nav-more { display: none; } }
+@media (max-width: 21.4375em) { .header .nav-book { display: none; } }
+/* A phone held sideways: the menu goes in three columns, so that all of it is in view. */
+@media (min-width: 560px) and (max-height: 500px) {
+  .menu ul { grid: repeat(3, auto) / auto-flow minmax(0, 1fr); column-gap: 1.5rem; padding-block: .4rem 1rem; }
+  .menu li a { font-size: min(1.75rem, 3.6vw); display: grid; align-content: center; min-height: 44px; }
+  .menu li .menu-book { margin: 0 0 0 -.9rem; padding-inline: .9rem; }
+}
+/* A small phone whose browser shows its bars: a little tighter, so that the phone number is in view too. */
+@media (max-width: 559px) and (max-height: 640px) {
+  .menu ul { padding-block: 0 .3rem; }
+  .menu li a { font-size: clamp(1.4rem, (100dvh - 8.8rem) / 16.6, 1.5rem); }
+  .menu li .menu-book { margin-top: 0; }
+  .menu li .menu-book:is([aria-current], :active) { background-size: 9px 1.5px, 100% 8px, auto; }
+  .menu-foot { padding-bottom: .1rem; }
+  .menu-foot a { padding-block: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .menu li a, .menu-word { animation-delay: 0s !important; } }
+/* Very large text on a small screen: the switch and the menu button come first. */
+@media (max-width: 14em) { .header { justify-content: flex-end; } .header .brand { display: none; } }
+
+/* ------------------------------------------------------------------ changing language: two warps cross, thread by thread */
+html.weaving .header .switch { view-transition-name: language; }
+html.weaving:has(.menu[open]) .header .switch { view-transition-name: none; }
+html.weaving .menu[open] .switch { view-transition-name: language; }
+html.weaving::view-transition-group(root) { animation: none; }
+html.weaving::view-transition-image-pair(root) {
+  background: repeating-linear-gradient(rgb(255 255 255 / .2) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgb(42 14 38 / .13) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, transparent 0 11%, rgb(255 255 255 / .22) 11% 11.6%, transparent 11.6% 34%, rgb(42 14 38 / .2) 34% 37%, transparent 37% 62%, rgb(255 255 255 / .22) 62% 62.6%, transparent 62.6% 83%, rgb(42 14 38 / .2) 83% 86%, transparent 86%), var(--threads);
+}
+html.weaving::view-transition-old(root), html.weaving::view-transition-new(root) { animation: none; mix-blend-mode: normal; display: block; }
+html.weaving::view-transition-old(root) { z-index: 2; }
+html.weaving::view-transition-new(root) { z-index: 3; }
+html.weaving::view-transition-group(language) { animation: none; z-index: 5; overflow: visible; }
+html.weaving::view-transition-old(language) { display: none; }
+html.weaving::view-transition-new(language) { animation: none; mix-blend-mode: normal; }
+
+/* ------------------------------------------------------------------ from page to page
+   The booking page is a sheet of cloth. It comes down over the main page like a blind, with a stitched and checked hem at its lower
+   end, and it is rolled up again on the way back. The words on it do not travel: the sheet moves one way and the picture on it the
+   other way by the same length. Both only move, so nothing stutters while the new page is still at work. js/cross.js says when. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+html.crossing {
+  --long: calc(100vh + 14rem); --cloth: clamp(54px, 9vh, 72px); --hem: calc(var(--cloth) + 28px);
+  /* 240 pixels of the hem: crimson cloth, a running stitch, the checked cloth (--check in css/base.css) and its teeth */
+  --hem-cloth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='72' viewBox='0 0 240 72'%3E%3CclipPath id='a'%3E%3Cpath d='M0 0h240v64l-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23a)'%3E%3Cpath fill='%23c4124a' d='M0 0h240v53H0z'/%3E%3Cpath stroke='%23f6ece6' stroke-width='2' stroke-dasharray='12 8' d='M4 15h240'/%3E%3Cpath fill='%235fa5ad' d='M0 52h53v20H0z'/%3E%3Cpath fill='%23f0e4c8' d='M34 52h4v20h-4z'/%3E%3Cpath fill='%23cf3f35' d='M53 52h60v20H53z'/%3E%3Cpath fill='%23f0c878' d='M89 52h9v20h-9z'/%3E%3Cpath fill='%238f2a30' d='M113 52h14v20h-14z'/%3E%3Cpath fill='%23f0e4c8' d='M127 52h10v20h-10z'/%3E%3Cpath fill='%233f8a96' d='M137 52h31v20h-31z'/%3E%3Cpath fill='%23e8ae45' d='M168 52h10v20h-10z'/%3E%3Cpath fill='%233b7472' d='M178 52h19v20h-19z'/%3E%3Cpath fill='%23d9553f' d='M197 52h33v20h-33z'/%3E%3Cpath fill='%23f0e4c8' d='M230 52h10v20h-10z'/%3E%3C/g%3E%3C/svg%3E");
+}
+@supports (height: 1lvh) { html.crossing { --long: calc(100lvh + 14rem); } }
+html.crossing::view-transition { pointer-events: none; }
+html.crossing::view-transition-group(*) { animation: none; }
+html.crossing::view-transition-old(*), html.crossing::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+html.crossing::view-transition-group(sheet) {
+  z-index: 2; height: calc(100% + var(--hem)); animation: sheet .62s cubic-bezier(.32, .72, 0, 1) both paused;
+  background: var(--hem-cloth) 0 calc(100% - 28px) / auto var(--cloth) repeat-x, linear-gradient(rgb(42 14 38 / .32), transparent) 0 100% / 100% 40px no-repeat;
+}
+html.crossing::view-transition-image-pair(sheet) { position: absolute; inset: 0 0 calc(var(--hem) - 1px); overflow: clip; }
+html.crossing::view-transition-old(sheet), html.crossing::view-transition-new(sheet) { animation: sheet-words .62s cubic-bezier(.32, .72, 0, 1) both paused; }
+html.is-up::view-transition-group(sheet), html.is-up::view-transition-old(sheet) { animation-direction: reverse; animation-duration: .5s; animation-timing-function: cubic-bezier(.6, 0, .4, 1); }
+html.is-going::view-transition-group(sheet), html.is-going::view-transition-old(sheet), html.is-going::view-transition-new(sheet) { animation-play-state: running; }
+@keyframes sheet { from { transform: translateY(calc(var(--long) * -1)); } to { transform: none; } }
+@keyframes sheet-words { from { transform: translateY(var(--long)); } to { transform: none; } }
+
+/* Without scripts these would do nothing, or say something untrue. */
+html:not(.js) :is(.switch, .burger, .status, .work-more, .works-tools, .reviews-arrows, .days-birthday, .days-said) { display: none; }
+html:not(.js) .header { position: absolute; }
+
+/* ------------------------------------------------------------------ first moments
+   Nothing flashes up before the opening begins. */
+html.js:not(.is-ready) :is(.header, .hero-over, .hero-name, .hero-label, .squeeze-hint) { visibility: hidden; }
+.skip { position: fixed; z-index: 60; left: var(--gutter); top: .75rem; padding: .7em 1.2em; background: var(--ink); color: var(--paper); border-radius: 3px; transform: translateY(-200%); }
+.skip:focus { transform: none; }

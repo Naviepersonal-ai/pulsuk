@@ -1,0 +1,45 @@
+/* Seven small compresses in the colours of the week, on a black shelf. js/days.js makes them fall, bounce and jump. */
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #ffd63f; }
+.days { position: relative; z-index: 2; background: var(--night); color: var(--bone); padding-block: clamp(2rem, 5vw, 4rem) var(--space); overflow: clip; --glow: #ffd63f; transition: --glow .7s ease; }
+.days :focus-visible { outline-color: var(--gold); }
+.days-lead { margin-top: 1.2em; max-width: 27em; }
+
+/* the light behind the one that was picked */
+.days-light { position: absolute; left: 0; top: 0; width: min(120vw, 64rem); aspect-ratio: 1; margin: calc(min(120vw, 64rem) / -2) 0 0 calc(min(120vw, 64rem) / -2); opacity: .5; pointer-events: none; will-change: transform;
+  background: radial-gradient(closest-side, var(--glow), color-mix(in srgb, var(--glow) 60%, transparent) 24%, color-mix(in srgb, var(--glow) 26%, transparent) 50%, color-mix(in srgb, var(--glow) 8%, transparent) 75%, transparent); }
+.days:not(.is-lit) .days-light { opacity: 0; }
+
+.days-shelf { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(.6rem, 2.2vw, 2.4rem); align-items: end; min-width: 0; margin: clamp(5rem, 8.5vw, 8rem) 0 0; padding: 0; border: 0; }
+.day { position: relative; display: grid; justify-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+.day-pick { position: absolute; z-index: 2; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.day-ball { position: relative; display: block; width: 100%; max-width: 12rem; border-radius: 4px; }
+.day-pick:focus-visible ~ .day-ball { outline: 3px solid var(--gold); outline-offset: 6px; }
+.day-ball img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+/* The shelf is polished, so each compress has a faint reflection. */
+.day-ball .day-mirror { position: absolute; left: 0; top: 0; opacity: .3; transform: scaleY(-1); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(to top, #000, transparent 40%); mask-image: linear-gradient(to top, #000, transparent 40%); pointer-events: none; }
+.day-name { position: relative; z-index: 1; margin-top: clamp(1.6rem, 3.4vw, 3.2rem); font-weight: 500; font-size: min(var(--size-small), 4.6vw); transition: color .3s ease; }
+.day-pick:checked ~ .day-name { color: var(--glow); }
+.day-ball img { transition: translate .4s var(--out); }
+@media (hover: hover) and (pointer: fine) { .day:hover .day-pick:not(:checked) ~ .day-ball img:not(.day-mirror) { translate: 0 -4%; } .day:hover .day-pick:not(:checked) ~ .day-ball .day-mirror { translate: 0 4%; } }
+/* without scripts, or when motion is turned down, the picked one simply stands a little higher */
+.days:not(.is-live) .day-pick:checked ~ .day-ball img:not(.day-mirror) { transform: translateY(-9%); }
+
+.days-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem 4rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.days-said { flex: 1 1 21.8em; min-height: 5.6em; }        /* room for the longest answer, so that none of them moves the birthday field */
+.days-result { color: var(--glow); font: 300 var(--size-title)/1.25 var(--display); letter-spacing: -.02em; }
+html[lang="th"] .days-result { line-height: 1.45; letter-spacing: 0; }
+.days-note { margin-top: .5em; min-height: 1.65em; text-wrap: balance; }
+.days-birthday { display: grid; gap: .8rem; }
+.days-birthday input { justify-self: start; min-height: 3.1rem; padding: .5rem 1rem; font: inherit; color: inherit; color-scheme: dark; background: rgb(246 236 230 / .06); border: 1.5px solid rgb(246 236 230 / .5); border-radius: 2px; transition: border-color .2s ease; }
+.days-birthday input:is(:focus, :focus-within) { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .days-birthday input:hover { border-color: var(--bone); } }
+
+@media (max-width: 699px) {
+  .days-shelf { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3.6rem .5rem; margin-top: 7rem; }
+  .day { grid-column: span 2; }
+  .day:nth-of-type(5) { grid-column: 2 / span 2; }
+  .day-ball { width: 88%; }
+  .day-name { margin-top: 1.5rem; }
+}
+@media (max-width: 27em) { .days-said { min-height: 6.4em; } }        /* here a sentence may take two lines */
+@media (max-width: 345px) { .days-title br { display: none; } }

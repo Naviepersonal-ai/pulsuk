@@ -1,0 +1,225 @@
+/* Visit: the painted map, two places, three ways to get here, and the message to send first. */
+
+.visit { position: relative; z-index: 2; background: var(--paper); --cotton: repeating-linear-gradient(-38deg, #fffdf8 0 3px, #cbbdb2 3px 4px, #f1e9dc 4px 7px); }
+.visit [hidden] { display: none !important; }
+.visit-keep { white-space: nowrap; }
+
+/* ------------------------------------------------------------------ the two columns
+   The painting hangs on the left, running off the edge of the page. Its pale Bangkok side fades into the paper the words stand on. */
+.visit-grid { padding-top: var(--space); }
+.visit-grid > :not(.visit-map) { padding-inline: var(--gutter); }
+.visit-intro .lead { margin-top: 1.1em; max-width: 27em; }
+
+.visit-now { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+.visit .status { font-size: var(--size-body); font-weight: 500; white-space: normal; }
+.visit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; margin: .9rem 0 .8rem; }
+.visit-links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.visit-actions .link { padding-block: .62em .12em; margin-bottom: .5em; }
+.visit-now .small { max-width: 30em; }
+
+.visit-place { margin-top: clamp(2.75rem, 5.5vw, 4.25rem); }
+.visit-place > * + * { margin-top: .5em; }
+.visit-place > .button { margin-top: 1.25rem; }
+.visit-place address { font-style: normal; }
+.visit-hours { font-weight: 500; }
+/* The same crimson label stands on the map, on the place where we are today. */
+.visit-place .visit-here { display: block; width: fit-content; padding: .14em .6em .2em; border-radius: 3px; background: var(--silk); color: #fff; font-size: var(--size-small); font-weight: 500; line-height: 1.5; }
+html[lang="th"] .visit-place .visit-here { padding: .44em .6em .02em; }        /* Thai marks stand high above the letters */
+
+/* ------------------------------------------------------------------ the map */
+.visit-map { display: none; position: relative; margin: 0; height: min(122vw, 76vh); height: min(122vw, 76svh); }
+.visit.is-live .visit-map { display: block; }
+.visit-paint, .visit-cord { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.visit-labels { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.visit-labels > span[data-place] {
+  position: absolute; left: 0; top: 0; padding: .22em .6em .26em; border-radius: 3px; background: var(--paper); color: var(--ink);
+  font-size: var(--size-small); font-weight: 500; line-height: 1.35; white-space: nowrap; opacity: 0; clip-path: inset(0 100% 0 0 round 3px); transition: opacity .12s ease, clip-path .12s ease;
+}
+html[lang="th"] .visit-labels > span[data-place] { line-height: 1.6; padding-block: .12em .16em; }
+html[lang="th"] .visit-labels > span[data-place]:not(.is-here) { line-height: 1.55; padding-block: .3em .05em; }
+.visit-labels > span[data-place].is-on { opacity: 1; clip-path: inset(0 0 0 0 round 3px); transition: opacity .1s ease, clip-path .38s var(--out); }
+.visit-labels > span[data-place].is-here { background: var(--silk); color: #fff; }
+.visit-labels .visit-here { display: block; font-weight: 400; }
+.visit-boat { position: absolute; left: -42px; top: -20px; width: 64px; height: 40px; max-width: none; transform-origin: 42px 20px; opacity: 0; overflow: visible; }
+.visit-pin { position: absolute; left: -20px; top: -55px; width: 40px; height: 58px; opacity: 0; }
+.visit-pin svg { width: 100%; height: 100%; transform-origin: 50% 95%; overflow: visible; }
+.visit-pin.is-on { opacity: 1; }
+.visit-map figcaption { position: absolute; left: var(--gutter); bottom: .1rem; font-size: var(--size-small); line-height: 1.4; }
+.visit-map figcaption a { display: inline-block; padding: .65em 0; color: var(--ink-soft); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.visit-map figcaption span { display: inline-block; padding: .16em .5em .22em; margin-left: -.5em; border-radius: 3px; background: var(--paper); }
+
+/* Without scripts, or if js/visit.js does not load, the finished painting hangs here as a picture, with the same names on it.
+   The numbers are where the places lie. */
+.visit-still { display: none; }
+:is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-map { --tall: 76vh; display: block; width: min(100%, var(--tall) * .796); height: auto; aspect-ratio: 43 / 54; }
+:is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-still { display: block; width: 100%; height: 100%; }
+:is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-map :is(canvas, .visit-boat, .visit-pin, [data-place="market"]) { display: none; }
+:is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-labels > span { opacity: 1; clip-path: none; }
+:is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-labels > [data-place="house"] { left: .5rem; top: 44.6%; transform: translateY(14px); }
+:is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-labels > [data-place="nok"] { left: 31.9%; top: 34%; transform: translate(19px, -50%); }
+:is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-labels > [data-place="bangna"] { left: 32.3%; top: 48.1%; transform: translate(19px, calc(-100% - 10px)); }
+:is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-labels > [data-place="bts"] { left: 83.3%; top: 68.5%; transform: translate(calc(-100% - 14px), -50%); }
+
+/* ------------------------------------------------------------------ which way: the chosen one has a cord drawn under it */
+.visit-ways { border: 0; margin: clamp(3rem, 7vw, 5rem) 0 1.25rem; min-width: 0; }
+.visit-ways legend { padding: 0 0 .35rem; font-family: var(--display); font-weight: 300; text-wrap: balance; }
+.visit-ways .small { margin-bottom: .75rem; }
+.visit-way { display: flex; align-items: center; min-height: 3rem; position: relative; cursor: pointer; font-size: var(--size-lead); line-height: 1.35; color: var(--ink-soft); -webkit-tap-highlight-color: transparent; transition: color .2s ease; }
+.visit-way input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; inset: 50% auto auto 0; }
+.visit-way > span { position: relative; padding: .38em 0 .5em; }
+.visit-way > span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 6px; background: var(--cotton); box-shadow: inset 0 0 0 1px #8d7a70; clip-path: inset(0 0 0 100%); transition: clip-path .28s var(--out); }
+.visit-way input:checked + span { color: var(--ink); }
+.visit-way input:checked + span::after { clip-path: inset(0 0 0 0); transition-duration: .55s; }
+.visit-way input:focus-visible + span { outline: 3px solid var(--silk); outline-offset: 5px; border-radius: 2px; }
+@media (hover: hover) and (pointer: fine) { .visit-way:hover { color: var(--ink); } }
+.visit-way:active > span { transform: scale(.985); transform-origin: 0 50%; }
+
+/* ------------------------------------------------------------------ what to do on the way
+   The three answers share one place, so choosing never moves the page. */
+.visit-steps > div + div { margin-top: 2rem; }
+/* Without the map there is nothing to choose, so every way stands under its own name. */
+.visit:not(.is-live) .visit-way, .visit.is-live .visit-name { display: none; }
+.visit:not(.is-live) .visit-grid { padding-bottom: var(--space); }
+.visit-name { font-size: var(--size-lead); margin-bottom: .5rem; }
+.visit-steps { overflow-wrap: break-word; }        /* with very large letters a name like “Wat Bang Nam Phueng Nok” is wider than a phone */
+.visit.is-live .visit-steps { display: grid; grid-template-columns: minmax(0, 1fr); }
+.visit.is-live .visit-steps > div { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity .12s ease, visibility 0s .12s; }
+.visit.is-live .visit-steps > div.is-on { visibility: visible; opacity: 1; transition: opacity .3s ease .1s, visibility 0s; }
+.visit-steps ol { --dot: .42em; list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; margin-bottom: 1rem; }
+html[lang="th"] .visit-steps ol { --dot: .52em; }
+.visit-steps li { position: relative; padding-left: 2.1rem; }
+.visit-steps li::before { content: ''; position: absolute; z-index: 1; left: 0; top: var(--dot); width: 14px; height: 14px; border-radius: 50%; border: 2.4px solid var(--ink); background: radial-gradient(circle, var(--ink) 0 2px, #fffdf8 2.6px); }
+/* The same cord runs down the list from eyelet to eyelet, as far as it has been pulled through the map. */
+.visit-steps li:not(:last-child)::after {
+  content: ''; position: absolute; left: 4px; top: calc(var(--dot) + 7px); bottom: calc(-.9rem - var(--dot) - 7px); width: 6px; background: var(--cotton); box-shadow: inset 0 0 0 1px #8d7a70;
+  clip-path: inset(0 0 calc(100% - clamp(0, (var(--pull, 1) - var(--from)) / (var(--to) - var(--from)), 1) * 100%) 0);
+}
+.visit-steps li:nth-child(1) { --from: .02; --to: .33; }
+.visit-steps li:nth-child(2) { --from: .33; --to: .7; }
+.visit.is-live .visit-steps li { color: var(--ink-soft); transition: color .3s ease; }
+.visit.is-live .visit-steps li.is-in { color: var(--ink); }
+
+@media (min-width: 1000px) {
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(23rem, 33vw, 34rem); column-gap: clamp(2rem, 4vw, 4.5rem); align-items: start; padding: 0 var(--gutter) 0 0; }
+  .visit-grid > :not(.visit-map) { grid-column: 2; padding-inline: 0; }
+  .visit-intro { padding-top: var(--space); }
+  .visit-map { --tall: min(100vh, 76vw, 78rem); grid-column: 1; grid-row: 1 / span 6; height: var(--tall); }
+  @supports (height: 1svh) { .visit-map { --tall: min(100svh, 76vw, 78rem); } }
+  .visit .visit-map { position: sticky; top: calc((100vh - var(--tall)) / 2); }
+  :is(html:not(.js), html.is-ready) .visit:not(.is-live) .visit-map { --tall: min(100vh, 67vw); }
+  .visit-map figcaption { bottom: .9rem; }
+}
+
+/* ------------------------------------------------------------------ the message planner
+   Filled in like a paper form: ring the day, write how many, tick what you want. The marks are made in crimson ink. */
+.visit-plan { padding-block: clamp(5.5rem, 12vw, 11rem) var(--space); }
+.visit-plan h3 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 4rem); }
+.visit-plan h3 + p { margin-top: 1rem; }
+.visit-plan h3 + p + p { margin-top: .7em; }
+:is(.visit-now, .visit-ask) p span > a { position: relative; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+:is(.visit-now, .visit-ask) p span > a::after { content: ''; position: absolute; inset: -.6em -.4em; }        /* more room for a fingertip */
+.visit-field { border: 0; padding: 0; min-width: 0; }
+.visit-field { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.visit-pair { display: flex; flex-wrap: wrap; column-gap: clamp(3rem, 7vw, 6rem); }
+.visit-field legend, .visit-field > p:first-child { padding: 0; font-weight: 500; }
+.visit-field input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.visit-months { font-size: var(--size-small); }
+
+.visit-loop { position: absolute; overflow: visible; fill: none; stroke: var(--silk); stroke-width: 2.7; stroke-linecap: round; pointer-events: none; opacity: 0; transition: opacity .14s ease; }
+.visit-loop path { stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 0s .14s; }
+
+.visit-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: .9rem 0 .8rem; row-gap: .5rem; }
+.visit-day { position: relative; display: block; cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent; }
+.visit-day > span { display: grid; justify-items: center; align-content: start; height: 100%; padding: .35rem 0 .5rem; border-radius: 3px; line-height: 1.3; }
+.visit-weekday, .visit-month, .visit-mark { font-size: min(var(--size-small), 4.6vw); }
+.visit-month { color: var(--ink-soft); }
+.visit-date { position: relative; display: grid; place-items: center; width: min(3.1rem, 16vw); height: min(3.1rem, 16vw); margin: .15rem 0 .1rem; font-family: var(--display); font-weight: 300; font-size: min(1.75rem, 9vw); line-height: 1; }
+.visit-day .visit-loop { inset: -.3rem; width: calc(100% + .6rem); height: calc(100% + .6rem); max-width: none; }
+/* On market days a strip of checked cloth is laid out. */
+.visit-mark { width: 100%; padding: .5rem .35rem 0; background: linear-gradient(90deg, var(--check)) 0 0 / 100% 5px no-repeat; line-height: 1.2; }
+html[lang="th"] .visit-mark { line-height: 1.5; padding-top: .4rem; }
+
+.visit-times { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.visit-times legend { margin-bottom: .35rem; }
+.visit-time { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.visit-time > span { position: relative; display: grid; place-items: center; min-width: 7.6rem; height: 3.4rem; padding-inline: 1.1rem; font-size: var(--size-lead); line-height: 1.3; border-radius: 3px; }
+.visit-time .visit-loop { inset: 0; width: 100%; height: 100%; }
+.visit-time input:disabled + span { color: var(--ink-soft); text-decoration: line-through; cursor: default; opacity: .6; }
+
+.visit-day input:checked + span .visit-loop, .visit-time input:checked + span .visit-loop { opacity: 1; transition-duration: .01s; }
+.visit-day input:checked + span .visit-loop path, .visit-time input:checked + span .visit-loop path { stroke-dashoffset: 0; transition: stroke-dashoffset .34s cubic-bezier(.3, .5, .35, 1); }
+/* until the calendar has been seen, no ring is drawn */
+.visit-plan:not(.is-seen) .visit-loop { opacity: 0 !important; }
+.visit-plan:not(.is-seen) .visit-loop path { stroke-dashoffset: 1 !important; }
+.visit-day:active .visit-date, .visit-time:active > span { transform: scale(.94); }
+.visit-date, .visit-time > span { transition: transform .16s var(--out); }
+
+.visit-stepper { display: grid; grid-template-columns: 3.25rem min(4.5rem, 20vw) 3.25rem; align-items: center; margin-top: .35rem; width: max-content; }
+.visit-step { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 3px; box-shadow: inset 0 0 0 1.5px currentColor; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .16s var(--out), background-color .2s ease, color .2s ease; }
+.visit-step svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.visit-step:active { transform: scale(.92); }
+.visit-step[aria-disabled="true"] { color: var(--ink-soft); box-shadow: inset 0 0 0 1.5px var(--line); cursor: default; }
+.visit-count, .visit-away { grid-area: 1 / 2; justify-self: center; font-family: var(--display); font-weight: 300; font-size: 2.6rem; line-height: 1.15; pointer-events: none; }
+.visit-step:last-of-type { grid-column: 3; }
+.visit-count span { display: block; }
+
+.visit-wants { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); column-gap: 1.5rem; margin-top: .35rem; }
+.visit-want { position: relative; display: flex; align-items: center; gap: .75rem; min-height: 3rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.visit-box { flex: none; position: relative; width: 1.6rem; height: 1.6rem; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--ink); background: #fff; transition: transform .16s var(--out); }
+.visit-box svg { position: absolute; inset: -.3rem -.45rem .1rem -.05rem; width: 2.1rem; height: 1.8rem; overflow: visible; fill: none; stroke: var(--silk); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .12s ease; }
+.visit-box path { stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 0s .12s; }
+.visit-want input:checked + .visit-box svg { opacity: 1; transition-duration: .01s; }
+.visit-want input:checked + .visit-box path { stroke-dashoffset: 0; transition: stroke-dashoffset .26s cubic-bezier(.3, .5, .35, 1); }
+.visit-want:active .visit-box { transform: scale(.88); }
+
+.visit-day input:focus-visible + span, .visit-time input:focus-visible + span, .visit-want input:focus-visible ~ span:last-child { outline: 3px solid var(--silk); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .visit-day:hover input:not(:checked) + span .visit-date, .visit-time:hover input:not(:checked, :disabled) + span { color: var(--silk); }
+  .visit-step:not([aria-disabled="true"]):hover { background: var(--ink); color: var(--paper); box-shadow: none; }
+  .visit-want:hover .visit-box { box-shadow: inset 0 0 0 1.5px var(--silk); }
+}
+
+/* ------------------------------------------------------------------ the message itself, on a tag */
+.visit-note { position: relative; isolation: isolate; margin-top: calc(84px + 2.75rem); padding: clamp(4.5rem, 7vw, 5.5rem) clamp(1.25rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.25rem); }
+.visit-note::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--mist); clip-path: polygon(2.75rem 0, calc(100% - 2.75rem) 0, 100% 2.75rem, 100% 100%, 0 100%, 0 2.75rem); }
+/* Tied on with the same cotton cord. One strand goes over the edge in front, the other behind. */
+.visit-tie { position: absolute; left: 50%; top: -84px; width: 160px; height: 150px; margin-left: -80px; overflow: visible; pointer-events: none; }
+.visit-tie-behind { z-index: -2; }
+.visit-letter { position: relative; display: grid; }
+.visit-letter > p { grid-area: 1 / 1; text-wrap: wrap; }
+.visit-size { visibility: hidden; }
+@media (max-width: 999px) { .visit-size.is-longest { display: none; } }
+.visit-thai { font-size: var(--size-lead); line-height: 1.75; }
+/* The polite word is chosen right under the message, where it can be seen changing. */
+.visit-ending { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; margin-top: 1rem; }
+.visit-endings { display: flex; flex-wrap: wrap; gap: .35rem; }
+.visit-ending .visit-time > span { min-width: 5.4rem; height: 2.9rem; font-size: var(--size-body); }
+.visit-ending > .small { flex: 1 0 100%; }
+/* Nothing is chosen yet: a pale ring round both shows that they can be tapped. */
+.visit-endings:not(:has(input:checked)) .visit-loop { opacity: .4; stroke: var(--ink-soft); stroke-width: 1.7; }
+.visit-endings:not(:has(input:checked)) .visit-loop path { stroke-dashoffset: 0; }
+.visit-meaning { margin-top: 1.5rem; line-height: 1.55; }
+.visit-row { display: block; }
+.visit-together { white-space: nowrap; }
+.visit-word { position: relative; display: inline-block; white-space: nowrap; }
+.visit-word::after { content: attr(data-word); position: absolute; left: 0; top: 0; color: var(--silk); opacity: 0; pointer-events: none; }
+.visit-word.is-waiting { opacity: 0; }
+/* Very large text: long phrases may break. */
+@media (max-width: 17em), (max-width: 33em) and (min-width: 700px) { .visit-size :is(.visit-together, .visit-word) { white-space: normal; } }
+.visit-faded { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.visit-faded .visit-word { position: absolute; }
+
+.visit-send { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.visit-hint:not(.sr) { min-height: 1.85em; margin-top: .6rem; font-size: var(--size-small); }
+
+@media (min-width: 700px) {
+  .visit-date { width: 3.6rem; height: 3.6rem; font-size: 2.1rem; }
+}
+@media (min-width: 1000px) {
+  .visit-plan { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); column-gap: clamp(3rem, 6vw, 7rem); align-items: start; }
+  .visit-note { position: sticky; top: calc(84px + 1.5rem); margin-top: 84px; }
+}
+@media (min-width: 1240px) { .visit-days { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+
+/* With reduced motion, base.css takes the length out of every change. This takes out the waiting before it too. */
+@media (prefers-reduced-motion: reduce) { .visit *, .visit *::before, .visit *::after { transition-delay: 0s !important; } }

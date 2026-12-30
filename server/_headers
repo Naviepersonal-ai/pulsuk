@@ -1,0 +1,11 @@
+# Cloudflare lets browsers ask for a new version at every visit, so a change shows at once.
+# Only the fonts are kept for a year. A changed font needs a new file name.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/pulsuk.vcf
+  Content-Type: text/vcard; charset=utf-8
+/list.html
+  X-Robots-Tag: noindex

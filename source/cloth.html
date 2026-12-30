@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The cloth patterns, drawn thread by thread</title>
+<!--
+  Open this page in a browser. It draws every cloth picture that css/awards.css uses, and the linen behind the story.
+  Click on a picture to save it as a webp file, then put it into img/. The drawing itself is in loom.js.
+  The pictures have twice as many pixels as the place they fill, so they stay sharp on fine screens. The two that hold only soft light and shade need no more than one.
+-->
+<style>
+  @font-face { font-family: Fahkwang; font-weight: 300; src: url(../fonts/fahkwang-300-latin.woff2); }
+  body { margin: 2rem; font: 15px/1.5 system-ui, sans-serif; color: #2a0e26; background: #fffdf8; }
+  main { display: flex; flex-wrap: wrap; gap: 2rem; align-items: start; }
+  figure { margin: 0; max-width: 530px; }
+  canvas { display: block; cursor: pointer; background: #2c7563; }
+  .linen { width: 120px; height: 120px; background:
+    repeating-linear-gradient(90deg, rgb(105 77 100 / .055) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(rgb(105 77 100 / .05) 0 1px, transparent 1px 3px),
+    #fffdf8; }
+</style>
+<main><figure><div class="linen"></div><figcaption>cloth-linen: the linen behind the story and behind the pile of cloths. Drawn with CSS, so take a picture of it.</figcaption></figure></main>
+<script src="loom.js"></script>
+<script>
+  const main = document.querySelector('main');
+  /* name: the file in img/. quality: how hard it is pressed as webp. */
+  function make(name, quality, note, draw, fine = 2) {
+    const c = draw(), f = document.createElement('figure'), t = document.createElement('figcaption');
+    c.dataset.file = name; c.dataset.q = quality; c.style.width = `${c.width / fine}px`; t.textContent = `${name}: ${note}`; f.append(c, t); main.append(f);
+    c.onclick = () => c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${name}.webp`; a.click(); }, 'image/webp', quality);
+  }
+
+  document.fonts.load('300 100px Fahkwang').then(() => {
+    /* The three patterned cloths. draft(i, j) looks at the crossing of thread i along with thread j across, and says which colour lies on top (c),
+       whether it is the thread that runs across, and how much it stands up. */
+    const N = 120, flower = flowerDraft(N), at = (i, j) => { const p = ((j % N) * N + i % N) * 4; return { white: flower[p] / 255, ring: flower[p + 1] / 255, edge: flower[p + 2] / 255 }; };
+    const gold = hex('#e8ae45');
+
+    const sky = hex('#a5d5ee'), shadow = hex('#63afd9'), milk = [250, 253, 255];
+    make('cloth-blue', .8, 'the ground of the awards, with the flower of the Pulsuk box', () => woven({ n: N, uneven: .022, round: .1, draft(i, j) {
+      const { white, ring, edge } = at(i, j), up = (i + j) & 1; let c = up ? sky : over(sky, [255, 255, 255], .07);
+      if (edge > .3 && white < .3) c = over(c, shadow, .24 * edge);
+      if (white > .3) c = over(c, milk, (white > .75 ? .29 : .13) * ((i + j) % 4 === 3 ? .7 : 1));
+      if (ring > .45) c = over(sky, gold, .5);
+      return { c, across: white > .3 || ring > .45 || up, up: white > .3 ? 1.5 : 1 };
+    } }));
+
+    const plum = hex('#4a1040'), berry = hex('#8f1246');
+    make('cloth-plum', .8, 'the piece with 1351/2563: the same flower in berry on plum', () => woven({ n: N, uneven: .07, round: .2, draft(i, j) {
+      const { white, ring, edge } = at(i + 30, j + 30), fine = (i * 3 + j) % 8 === 0; let c = fine ? over(plum, berry, .26) : plum;
+      if (edge > .3 && white < .3) c = over(c, [26, 4, 22], .35 * edge);
+      if (white > .3) c = over(plum, berry, white > .75 ? .36 : .2);
+      if (ring > .45) c = over(plum, gold, .3);
+      return { c, across: fine || white > .3 || ring > .45, up: white > .3 ? 1.3 : 1 };
+    } }));
+
+    const palm = hex('#17564a'), leaf = hex('#2c7563');
+    make('cloth-palm', .84, 'the piece with 10: a diamond twill', () => woven({ n: 64, uneven: .05, round: .18, draft(i, j) {
+      const x = Math.abs(i % 32 - 16), y = Math.abs(j % 32 - 16), top = (x + y) % 8 < 4; return { c: top ? over(palm, leaf, .4) : palm, across: top };
+    } }));
+
+    make('cloth-check', .72, 'the checked cloth of the compress, under the first photograph', () => checkTile({}));
+    make('sewn-light', .8, 'the edge of a sewn piece: only light and shade', () => sewnEdge({}), 1);
+    make('sewn-gold', .8, 'and its gold thread, twice as fine', () => sewnEdge({ part: 'thread', k: 2 }));
+    make('hem', .8, 'the hem at the end of the blue cloth: only light and shade', () => hemStrip({}), 1);
+    make('shelf', .74, 'the shelf under the pile', () => shelf({}));
+    make('label', .86, 'the label for Watch and Read', () => label({}));
+    const gilded = embroider({ text: ['1351/', '2563'], lead: 168, pad: 4, size: 176, space: 1, fat: .7, colour: '#eab03c', light: '#fff2c2', dark: '#7a3c0c' });
+    make('number-1351', .8, 'embroidered in gold', () => gilded);
+    make('number-1351-shadow', .8, 'and its shadow', () => shadowOf(gilded), .67);
+    const padded = cushion({ text: '10', size: 400, pad: 6, fat: 17, space: -22, cloth: checked(152, 40, 90), grain: -.3 });
+    make('number-10', .74, 'cut from checked cloth, padded and sewn on', () => padded);
+    make('number-10-shadow', .8, 'and its shadow', () => shadowOf(padded), .67);
+    make('shade-blue', .9, 'the shadow of a photograph on the blue cloth', () => blot({ colour: '#103a62', layers: [{ dark: .8, blur: 4.5, round: 6 }] }), 1);
+    make('shade-plum', .9, 'the shadow of the old print on its mat, and of what stands on the shelf', () => blot({ colour: '#24081c', layers: [{ dark: .6, blur: 4.5, round: 6 }] }), 1);
+    make('shade-pile', .9, 'the shadow of the whole pile on the wall', () => blot({ colour: '#2e0e28', size: 64, out: 38, layers: [{ dark: .34, blur: 9.6, round: 12, grow: 3.2, x: 8, y: 9.6 }] }), 1);
+    make('shade-fold', .9, 'the narrow shadow of one folded cloth', () => blot({ colour: '#2e0e28', size: 32, out: 16, layers: [{ dark: .7, blur: .8, round: 9 }, { dark: .3, blur: 4, round: 10, grow: 1, x: 2.5, y: 3.5 }] }), 1);
+    window.done = true;
+  });
+</script>

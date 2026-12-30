@@ -1,0 +1,153 @@
+/* On paper the page becomes a plain leaflet: no paintings, no pinned scenes, everything in one column, in the language being read. */
+@page { margin: 15mm 16mm; }
+html { font-size: 11px; background: #fff; }
+body { background: #fff; color: #1d0f1a; }
+
+.skip, .header, .menu, .piece, .stage-view, .hero-painting, .hero-still, .hero-actions, .squeeze, .squeeze-hint, .making-ground, .steps-ground, .steps-cord, .step-digit, .collection-word, .collection-front, .work-more, .works-tools, .days, .hands-actions,
+.story-cloth, .story-stain, .awards-stars, .awards-hem, .awards-cast, .awards-number, .awards-guest, .awards-shelf, .awards canvas, .reviews-silk, .reviews-pour, .reviews-shake, .reviews-cord, .reviews-foot, .visit-ways, .visit-paint, .visit-cord, .visit-labels, .visit-here, .visit-status, .visit-plan,
+.footer-scene, .footer nav, .footer .switch, .footer-end::before { display: none !important; }
+
+/* Whatever an animation has hidden or moved is put back. */
+main *, .footer * { opacity: 1 !important; visibility: visible !important; transform: none !important; translate: none !important; scale: none !important; rotate: none !important; clip-path: none !important; filter: none !important; -webkit-mask-image: none !important; mask-image: none !important; animation: none !important; transition: none !important; will-change: auto !important; }
+main :is(section, div, ul, ol, li, figure, fieldset, button, p) { position: static !important; }
+main *::before, main *::after, .footer *::before, .footer *::after { content: none !important; }
+main :is(.stage, .stage > section, .name-view, .making-view, .collection-thread, .collection-view, .awards-stage, .awards-view, .hands-item, .hands-photo, .hands-words) { height: auto !important; min-height: 0 !important; margin: 0; overflow: visible; }
+main :is(section, div, ol, figure, figcaption), .footer { background: none !important; }
+main section, .footer { color: inherit !important; padding: 0 !important; margin: 0 !important; }
+main section + section, .footer { margin-top: 2.6rem !important; }
+.wrap, .hands-words, .visit-grid { padding: 0 !important; max-width: none; }
+:is(main, .footer) :is(a, .soft, small, .small, p, h2, h3, dt, dd, cite, span) { color: inherit !important; }
+.sr { display: none; }
+h2.sr { display: block; position: static !important; width: auto; height: auto; margin: 0; overflow: visible; white-space: normal; font: 300 var(--size-title)/1.3 var(--display); }
+.head, .hands-title, .story-title, .awards-title { font-size: 2.6rem !important; line-height: 1.25 !important; max-width: none; }
+html[lang="th"] :is(.head, .hands-title, .story-title, .awards-title) { line-height: 1.5 !important; }        /* room for the tone marks, also at the top of a page */
+.lead { font-size: 1.35rem; }
+h2, h3 { break-after: avoid; break-inside: avoid; }
+.ln { padding: 0 !important; margin: 0 !important; overflow: visible !important; }        /* a heading that was still on its way in */
+figure, .step, .work, .hands-item, .reviews-item, .visit-place, blockquote { break-inside: avoid; }
+main img { max-width: 100%; }
+
+/* opening */
+.hero { display: flex; flex-direction: column; }
+.hero-name { font-size: 6rem !important; }
+.hero-label { width: auto; margin-top: 1.2rem; }
+.name-view, .making-view { display: block; padding: 0 !important; }
+.name-words { display: flex; padding: 0 !important; gap: 0; }
+.name-word { font-size: 3.6rem; text-align: left !important; }
+.name-word small { font-size: 1.1rem; margin: 0; padding: 0 1.2rem 0 0; }
+.name-text { max-width: none; margin-top: .8rem; text-align: left; }
+.making-intro, .steps { width: auto; height: auto; min-height: 0; padding: 0 !important; margin: 0; }
+.making-intro .lead { display: none; }
+.steps { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 1.6rem 1.8rem; margin-top: 1.2rem !important; }        /* !important: also when the page was read in its still version */
+.step { grid-area: auto; padding: 0 !important; align-self: start; }
+.stage .step .still { display: block; width: 100%; height: auto; margin: 0 0 .5rem !important; background: var(--sheet-1); print-color-adjust: exact; -webkit-print-color-adjust: exact; }        /* the colour is needed: steam is white */
+.stage .step:nth-child(3) .still { background: var(--sheet-2); } .stage .step:nth-child(4) .still { background: var(--sheet-3); } .stage .step:nth-child(5) .still { background: var(--sheet-4); } .stage .step:nth-child(6) .still { background: var(--sheet-5); }
+.step { display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 0; }
+.step h3 { font-size: 1.5rem; gap: 0; }
+.step-number { font-size: .9rem; }
+.step > :is(p, .grains) { font-size: .95rem; margin-top: .4rem; }
+.step .still { order: -1; }
+.grains.grains { grid-template-columns: auto auto; justify-content: start; gap: .1rem .9rem; }
+.grains li { color: inherit; gap: .35em; }
+.grains li::before { content: '' !important; width: 1.7em; opacity: 1 !important; transform: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+/* what we make */
+.collection.collection { margin-top: 2.6rem !important; }
+.collection-ring { display: none; }
+.works { overflow: visible; padding: 0; margin-top: 1.4rem; }
+.works .works-line { display: grid; grid-auto-flow: row; grid-template: none / repeat(4, 1fr); gap: 1.6rem 1.4rem; width: auto; min-width: 0; padding: 0; align-items: end; }
+.works-line .work { display: block; grid-row: auto; width: auto !important; }
+.works-line .work-open { display: block; width: 100%; padding: 0; text-align: left; }
+.work-picture { display: block; height: 11rem; }
+.work-picture img { width: 100%; height: 100%; object-fit: contain; object-position: 0 100%; }
+.work-label, .work-name, .work-note { display: block; }
+.work-name { font-size: 1.25rem; }
+
+/* massage: each photograph stands over its own text. The two big ones, beside the title and beside the prices, stay off the paper. */
+.hands.hands :is(.hands-stack, .hands-seam, .is-bit, figcaption), .hands.hands :is(.is-magenta, .is-plum) > .hands-photo { display: none !important; }
+.hands.hands :is(.hands-item, .hands-text) { display: block; padding: 0; background: none !important; }
+.hands.hands .hands-list { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 1.4rem; margin-top: 1.4rem !important; }
+.hands.hands .hands-photo { display: block; width: 100%; padding: 0; box-shadow: none; }
+.hands-photo img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--x) 50%; }        /* the hands stay in the picture */
+.hands.hands .hands-text > h3 { margin-top: .6rem; font-size: 1.4rem; line-height: 1.4; letter-spacing: 0; }
+.hands.hands .hands-text > .lead { margin-top: .5rem; font-size: 1.05rem; }
+.hands.hands .hands-book { max-width: 34rem; margin-top: 1.6rem !important; }
+.hands.hands .hands-book h3 { font-size: 1.9rem; }
+.hands-prices { margin-top: .4rem; font-size: 1.6rem !important; }
+.hands-prices div { border-bottom: 1px solid #b9a9b5; }
+.hands-dated { margin: .8rem 0 1.2rem; }
+
+/* story */
+.story-who { display: grid; grid-template-columns: 1fr 34%; gap: 2rem; }
+.story-portrait { width: auto; margin: 0; }
+.story-linen { background: none; padding: 1.6rem 0 0; }
+.story-linen > .wrap { display: block; }
+.story-old, .story-grain { font-size: 1.7rem; }
+.story-new { margin-top: .8rem; }
+.story-plate { display: none; }
+
+/* awards and reviews */
+.awards-words, .awards-prints, .awards-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2.4rem; }
+.awards-prints { margin-top: 1.2rem !important; }
+.awards-print, .awards-photo { width: auto; margin: 0; padding: 0 !important; background: none !important; box-shadow: none !important; }
+.awards-photo > :not(img, picture), .awards-photo::before { display: none !important; }
+.awards-print, .awards-print.is-second { display: block; }
+.awards-photo { justify-self: start !important; }
+.awards-photo img { max-height: 15rem; width: auto !important; box-shadow: none !important; }
+.awards-print figcaption { margin-top: .6rem; padding: 0 !important; }
+.awards-facts { color: inherit !important; margin-top: 1.6rem !important; }
+.awards-piece { display: block; align-content: start; padding: 0 !important; }
+.awards-press { padding: 0 !important; margin-top: 1.6rem !important; }
+.awards-shop, .awards-heard { display: block; }
+.awards-heard .title { font-size: var(--size-title); }
+.awards-articles { margin-top: .8rem; }
+.awards-articles li { margin: 0 !important; }
+.awards-articles li + li { border-top: 1px solid #ddd; }
+.awards-articles a { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; column-gap: .5rem; align-items: baseline; min-height: 0; padding: .35rem 0; }
+.awards-year, .awards-source { font: inherit; letter-spacing: 0; }
+.awards-year { font-weight: 500; }
+.awards-how { padding: 0; margin: 0; background: none; font-weight: 400; text-decoration: underline; }
+.reviews-rating { display: block; }
+.reviews-number { font-size: 4rem; }
+.reviews-chart { display: none; }
+.reviews-line, .reviews-scroller { overflow: visible; margin: 0; padding: 0; height: auto; }
+.reviews-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2.4rem; padding: 0; margin-top: 1.2rem; width: auto; }
+.reviews-item { width: auto !important; margin: 0; }
+.reviews-item > svg { display: none; }
+.reviews-label { width: auto; padding: 0; background: none; box-shadow: none; }
+
+/* finding us */
+.visit-grid { display: block; }
+.visit h2 { max-width: none; }
+.visit-grid > * { width: auto !important; max-width: none !important; padding: 0 !important; margin-inline: 0 !important; }
+.visit-map :is(figcaption, a) { position: static !important; padding: 0; }
+.visit-place, .visit-map, .visit-steps, .visit-now { margin-top: 1.4rem; }
+.visit-map { height: auto; }
+.visit-map .visit-still { display: block !important; width: 22%; height: auto; }        /* small enough to stay on the page of the two places */
+.visit.visit .visit-steps { display: block; }
+.visit.visit .visit-steps > div { display: block !important; margin-top: 1rem; }
+.visit.visit .visit-name { display: block; font-weight: 600; }
+.visit-steps ol { display: block; padding-left: 1.2em; list-style: decimal; }
+.visit-steps li { display: list-item; padding: 0; }
+.visit-place .button, .visit-links { display: none; }
+.visit-now .small a { text-decoration: none; }        /* a link leads nowhere from paper */
+
+/* contact */
+.contact { break-inside: avoid; }        /* number, list and code stay on one page, and no page break runs through the code */
+.contact.contact { --u: 1mm !important; }
+.contact canvas, .contact-needle, .contact-acts, .contact .status, .contact-address { display: none !important; }        /* the address stands under "The compress house" already */
+.contact-top .lead { display: none; }
+.contact.contact .contact-plain { position: static; font-size: 3.4rem; line-height: 1.3; }
+.contact-number { margin-top: .4rem; }
+.contact-cols { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 2rem; margin-top: .4rem !important; }
+.contact-list > div { display: grid; grid-template-columns: 7.5rem 1fr; padding: .15rem 0; }
+.contact-list dd a { display: block; min-height: 0; font-size: 1.15rem; }
+.contact-code { padding: 0; }
+.contact-hoop { width: 33mm; height: 33mm; color: #000 !important; }
+.contact-hoop svg { position: static; width: 41mm; height: 41mm; margin: -4mm; }
+.contact-code figcaption { font-size: .95rem; }
+.button { min-height: 0; padding: 0; background: none !important; color: inherit !important; box-shadow: none !important; border: 0 !important; }
+.footer-ground { padding: 0; }
+.footer { break-inside: avoid; box-shadow: none; }
+.footer-ground .head, .footer-cols { display: none; }        /* all of it has just been said */
+.footer-end { margin-top: 1rem !important; padding-top: 0; }

@@ -1,0 +1,183 @@
+/* Awards: blue cloth from the Pulsuk box, five stars sewn on with one thread, two photographs held down by the same thread, two sewn pieces, and a pile of seven folded cloths.
+   All cloth pictures (cloth-, sewn-, hem, shelf, label, number-, shade-) are drawn by code: source/cloth.html shows how. */
+
+.awards {
+  /* Woven blue cloth with the four-petalled flower of the box, quiet enough to read on. It is one small picture: drawn as CSS stripes it held
+     Safari up for seconds. js/awards.js pins the cloth for a whole number of tiles, so the pattern always meets itself. */
+  --tile: 180px;
+  --gap: clamp(2rem, 6vw, 7rem);
+  --cloth: url('../img/cloth-blue.webp') 0 0 / var(--tile) var(--tile) var(--sky);
+  /* Clip, not hidden: the loose end of a thread may never widen the page, and hidden would stop the cloth from staying pinned. */
+  position: relative; z-index: 2; background: var(--cloth); overflow-x: clip;
+}
+/* The linen of the section above lies on it. */
+.awards::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 14px; background: linear-gradient(rgb(14 52 92 / .36), rgb(14 52 92 / .11) 40%, transparent); pointer-events: none; }
+.awards ::selection { background: var(--plum); }
+/* A link that is reached with the keyboard comes fully into view, clear of the header. */
+.awards a { scroll-margin-block: calc(var(--header) + 1rem) 2.5rem; }
+
+/* ------------------------------------------------------------------ five stars */
+/* Clipped: a canvas that hangs over the lower edge of the pinned cloth makes some browsers draw a pale line there. */
+.awards-view { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; overflow: clip; }
+.awards-words { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--gap); align-items: start; width: 100%; padding-top: clamp(calc(var(--header) + 1rem), 13vh, 9rem); }
+.awards-intro { padding-top: .5rem; max-width: 40rem; }
+.awards-note { margin-top: .9em; max-width: 33em; text-wrap: balance; }
+.awards-note + p { margin-top: .35em; }
+/* Only the stars can be touched. The cloth around them must not lie over the link above it. */
+.awards-stars { position: relative; pointer-events: none; }
+.awards-paper { width: calc(100% - 2 * var(--gutter)); max-width: 84rem; margin: 3.5rem auto 5rem; overflow: visible; }
+
+.awards.is-live .awards-paper { display: none; }
+.awards.is-live .awards-view { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; padding-bottom: calc(100lvh - 100svh); background: var(--cloth); }
+.awards.is-live .awards-stars { min-height: 17rem; }
+.awards.is-still .awards-view { position: relative; min-height: 0; padding-bottom: 0; }
+.awards.is-still .awards-stars { height: clamp(17rem, 27vw, 27rem); }
+
+.awards-star { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.awards-star canvas { position: absolute; max-width: none; pointer-events: none; }
+.awards-star .awards-hit { position: absolute; border-radius: 50%; pointer-events: auto; touch-action: pan-y pinch-zoom; }
+.awards-star .awards-dent { opacity: 0; left: 0; top: 0; }
+.awards-star .awards-patch { position: absolute; left: 0; top: 0; }
+.awards-thread, .awards-live { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; }
+.awards-live { z-index: 3; }
+
+/* ------------------------------------------------------------------ two photographs
+   The first is an old, small file, so it is shown small, on a mat of checked cloth. The second is sharp and may be large. */
+.awards-rest { position: relative; }
+.awards-prints { display: grid; row-gap: clamp(5rem, 9vw, 9rem); padding-block: clamp(4rem, 7vw, 7rem) clamp(6rem, 10vw, 10rem); }
+.awards-print { margin: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); align-items: end; }
+.awards-photo { position: relative; grid-column: 8 / 13; grid-row: 1; width: 100%; max-width: min(35rem, 95vh); justify-self: end; transform: rotate(var(--turn)); }
+.awards-photo img { position: relative; width: 100%; }
+/* The mat catches the light along two of its edges and turns away from it along the others. */
+.awards-print:not(.is-second) .awards-photo { --mat: clamp(1rem, 1.8vw, 1.9rem); --lit: rgb(255 255 255 / .38), transparent; --dim: rgb(36 8 28 / .42), transparent; padding: var(--mat); background: linear-gradient(var(--lit)) 0 0 / 100% 3px no-repeat, linear-gradient(90deg, var(--lit)) 0 0 / 3px 100% no-repeat, linear-gradient(0deg, var(--dim)) 0 100% / 100% 3px no-repeat, linear-gradient(-90deg, var(--dim)) 100% 0 / 3px 100% no-repeat, url('../img/cloth-check.webp') 0 0 / 152px; }
+/* All soft shadows here are small pictures, stretched as a frame. Blurred by the browser they made the page stumble the first time it was opened. */
+.awards-print:not(.is-second) .awards-photo::before { content: ''; position: absolute; inset: calc(var(--mat) + 2px) calc(var(--mat) - 1px) calc(var(--mat) - 2px) calc(var(--mat) + 1px); border-image: url('../img/shade-plum.webp') 24 fill / 11px / 5.500px; }
+/* Its shadow on the cloth. It lies almost flat once the photograph is sewn down. */
+.awards-cast { position: absolute; border-image: url('../img/shade-blue.webp') 24 fill / 48px / 24px; pointer-events: none; }
+.awards-print figcaption { grid-column: 3 / 7; grid-row: 1; padding-bottom: 1.5rem; }
+.awards-print figcaption p + p { margin-top: 1em; }
+.awards-print.is-second .awards-photo { grid-column: 1 / 9; max-width: min(950px, 165vh); justify-self: start; }
+/* For phones there is a file of another shape. Its shape stands here too: when a phone is turned, the browser gets the other file a moment later, and until then everything below would lie too low. */
+.awards-print.is-second img { aspect-ratio: 1900 / 933; object-fit: cover; }
+@media (max-width: 599px) { .awards-print.is-second img { aspect-ratio: 830 / 740; } }
+.awards-print.is-second figcaption { grid-column: 9 / 13; padding-left: clamp(.6rem, 1.6vw, 2rem); }
+
+/* ------------------------------------------------------------------ two sewn pieces
+   Here the blue cloth ends in a hem, and lies on two others. */
+.awards-hem { height: 46px; padding-top: 25px; background: url('../img/hem.webp') 0 100% / 360px 46px repeat-x; }
+.awards-seam { height: 1px; margin-right: var(--gutter); }
+.awards-facts { position: relative; display: grid; grid-template-columns: calc(var(--gutter) + (100% - 2 * var(--gutter) - var(--gap)) * 5 / 11 + var(--gap) / 2) minmax(0, 1fr); color: var(--bone); overflow: hidden; overflow: clip; }
+.awards-piece { position: relative; padding: clamp(3.5rem, 6vw, 6.5rem) calc(var(--gap) / 2) clamp(3.5rem, 6vw, 6.5rem) var(--gutter); background: var(--stuff); }
+.awards-piece:first-child { --stuff: url('../img/cloth-plum.webp') 0 0 / 144px #4a1040; }
+.awards-piece:last-child { --stuff: url('../img/cloth-palm.webp') 0 0 / 96px var(--palm); padding-inline: calc(var(--gap) / 2) var(--gutter); }
+/* Its sewn edge: light and shade in one picture, the gold thread in another. At the window's edge it runs on outside. */
+.awards-piece::before, .awards-piece::after { content: ''; position: absolute; inset: 0 0 0 -90px; border: 80px solid; border-image: url('../img/sewn-light.webp') 80 / 80px round; pointer-events: none; }
+.awards-piece::after { border-image: url('../img/sewn-gold.webp') 160 / 80px round; }
+.awards-piece:last-child::before, .awards-piece:last-child::after { inset: 0 -90px 0 0; }
+/* The shadow of the blue hem. */
+.awards-facts::after { content: ''; position: absolute; z-index: 2; inset: 0 0 auto; height: 18px; background: linear-gradient(rgb(20 4 18 / .6), rgb(20 4 18 / .22) 35%, transparent); pointer-events: none; }
+.awards-piece > * { position: relative; z-index: 1; }
+.awards-number { --high: clamp(9rem, 17vw, 19rem); display: flex; align-items: flex-end; height: var(--high); margin-bottom: clamp(1.6rem, 3vw, 3rem); }
+/* It lies on a picture of its own shadow, which is larger by 6% of the height on every side. A CSS filter would hold Safari up. */
+.awards-number img { flex: none; box-sizing: content-box; width: auto; height: 100%; padding: calc(var(--high) * .06); margin: calc(var(--high) * -.06); background: url('../img/number-1351-shadow.webp') 0 0 / 100% 100% no-repeat; }
+.awards-piece:last-child .awards-number img { background-image: url('../img/number-10-shadow.webp'); }
+.awards-facts .lead { max-width: 25em; }
+.awards-facts .link { margin-top: .5em; }
+.awards-facts :focus-visible { outline-color: var(--gold); }
+.awards-facts ::selection { background: var(--silk); }
+
+/* ------------------------------------------------------------------ seven folded cloths
+   One pile, seen from the front, on a shelf. js/awards.js folds the cloths; until then they are plain. The colours are those of the week,
+   as in css/days.css: Sunday lies on top. */
+.awards-press { position: relative; background: #fffdf8 url('../img/cloth-linen.webp') 0 0 / 120px; padding-top: clamp(5rem, 9vw, 9rem); }
+.awards-press::before { content: ''; position: absolute; inset: 0 0 auto; height: 14px; background: linear-gradient(rgb(60 24 50 / .34), rgb(60 24 50 / .1) 40%, transparent); }
+.awards-shop { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 4vw, 5rem); align-items: start; }
+.awards-heard { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
+.awards-heard .title { font-size: clamp(2rem, 1.4rem + 2.4vw, 4rem); }
+.awards-tongue { margin-top: .8em; }
+.awards-articles { position: relative; z-index: 1; margin-bottom: -8px; }
+/* The shadow of the whole pile on the wall, behind all cloths. Each of them adds a narrow one of its own: were that one wide, it would lie on the next cloth like dust. */
+.awards-articles::before { content: ''; position: absolute; inset: 1rem .8rem 0 .7rem; border-image: url('../img/shade-pile.webp') 64 fill / 64px / 38px; transform: scaleY(var(--tall, 1)); transform-origin: 50% 100%; }
+.awards-articles li { position: relative; transform-origin: 50% 100%; }
+.awards-articles li:nth-child(1) { --dye: #c8202a; --dye-deep: #8a0f18; --on-dye: #ffffff; z-index: 7; margin-inline: .5rem .8rem; }
+.awards-articles li:nth-child(2) { --dye: #f5c62f; --dye-deep: #b87d0c; --on-dye: #2a0e26; z-index: 6; margin-inline: 0 .1rem; }
+.awards-articles li:nth-child(3) { --dye: #f08ab8; --dye-deep: #b24482; --on-dye: #2a0e26; z-index: 5; margin-inline: 1rem .6rem; }
+.awards-articles li:nth-child(4) { --dye: #157245; --dye-deep: #0d4f2e; --on-dye: #ffffff; z-index: 4; margin-inline: .1rem .4rem; }
+.awards-articles li:nth-child(5) { --dye: #f2801f; --dye-deep: #b84d0c; --on-dye: #2a0e26; z-index: 3; margin-inline: .8rem .9rem; }
+.awards-articles li:nth-child(6) { --dye: #62b2e6; --dye-deep: #226ca4; --on-dye: #2a0e26; z-index: 2; margin-inline: 0 .3rem; }
+.awards-articles li:nth-child(7) { --dye: #5c2e90; --dye-deep: #3a1a61; --on-dye: #ffffff; z-index: 1; margin-inline: .3rem 0; }
+.awards-articles a { position: relative; display: grid; grid-template-columns: 11.6rem minmax(0, 1fr) auto; align-items: center; min-height: 5.75rem; padding: .5rem 1.6rem 1.5rem 2.4rem; color: var(--on-dye); text-decoration: none; line-height: 1.35; transition: transform .5s var(--out); }
+.awards-articles a::before { content: ''; position: absolute; z-index: -1; inset: .9rem .6rem -2px; border-image: url('../img/shade-fold.webp') 32 fill / 32px / 16px; }
+.awards-articles a > span { position: relative; }
+.awards-articles li:not(.is-folded) a { background: var(--dye); border-radius: 1.4rem; box-shadow: inset 0 -1.1rem var(--dye-deep); }
+.awards-articles canvas { position: absolute; max-width: none; }
+/* The ring of the keyboard, drawn on the cloth. The outline itself would lie below it; it only shows when the system takes the colours away. */
+.awards-articles a:focus-visible { outline-color: transparent; }
+.awards-articles a:focus-visible::after { content: ''; position: absolute; inset: 6px 11px 25px; border: 3px solid var(--on-dye); border-radius: 14px; }
+.awards-year { font: 300 3.7rem/1 var(--display); letter-spacing: -.04em; }
+.awards-source { font-size: 1.3rem; padding-right: 1.4rem; text-wrap: balance; }
+html[lang="th"] .awards-source { line-height: 1.45; }
+.awards-how { white-space: nowrap; padding: .6em 1.5em .5em; margin-right: -.2rem; color: var(--plum); font-weight: 500; line-height: 1.5; background: url('../img/label.webp') 50% 50% / 100% 100%; }
+/* A compress stands beside the pile. */
+.awards-guest { position: relative; z-index: 1; width: 12.5rem; margin: auto 9% -9px auto; padding-top: 2rem; }
+.awards-guest img { position: relative; width: 100%; }
+/* where they touch the shelf */
+.awards-guest::before, .awards-articles li:last-child::before { content: ''; position: absolute; inset: auto -4% -8px 6%; height: 22px; border-image: url('../img/shade-plum.webp') 24 fill / 11px 34%; }
+.awards-articles li:last-child::before { z-index: -1; inset: auto -.9rem -9px -.1rem; border-image-width: 11px 16px; }
+.awards-shelf { position: relative; height: 75px; background: url('../img/shelf.webp') 50% 100% / 304px 75px repeat-x; }
+/* Its shadow on the curtain of the next section. */
+.awards + .reviews::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 26px; background: linear-gradient(rgb(34 3 20 / .62), rgb(34 3 20 / .24) 38%, transparent); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .awards-articles li:hover a { transform: translateX(1.1rem); }
+  .awards-articles li:has(+ li:hover) a, .awards-articles li:hover + li a { transform: translateX(.25rem); }
+}
+.awards-articles a:focus-visible { transform: translateX(1.1rem); }
+.awards-articles li:nth-child(n) a:active { transform: translateX(.4rem); transition-duration: .16s; }
+
+/* A tablet held sideways: more room for the words, so the cloths stay slim. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .awards-shop { column-gap: 2rem; }
+  .awards-articles a { grid-template-columns: 9.3rem minmax(0, 1fr) auto; padding-inline: 1.8rem 1.2rem; }
+  .awards-year { font-size: 3.1rem; }
+  .awards-source { font-size: 1.2rem; padding-right: 1rem; }
+}
+@media (max-width: 899px) {
+  .awards { --tile: 150px; }
+  .awards-words { grid-template-columns: 1fr; row-gap: 1.4rem; padding-top: clamp(5rem, 13vw, 7rem); }
+  .awards.is-live .awards-stars { min-height: 100vh; min-height: 100svh; }
+  .awards.is-still .awards-stars { min-height: 0; height: min(172vw, 52rem); }
+  .awards-prints { row-gap: 4.5rem; padding-top: 1.5rem; }
+  .awards-print { grid-template-columns: 1fr; row-gap: 2rem; }
+  .awards-print :is(.awards-photo, figcaption), .awards-print.is-second :is(.awards-photo, figcaption) { grid-column: 1; grid-row: auto; justify-self: start; }
+  /* The thread runs down the margin beside the words. */
+  .awards-print:nth-child(n) figcaption { padding: 0 0 0 2.75rem; }
+  .awards-seam { margin-left: var(--gutter); }
+  .awards-facts, .awards-shop { grid-template-columns: 1fr; }
+  .awards-piece:nth-child(n) { padding-inline: var(--gutter); }
+  .awards-piece:nth-child(n)::before, .awards-piece:nth-child(n)::after { inset-inline: -90px; }
+  /* The words stand to the left, the compress on the pile. */
+  .awards-heard { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .awards-heard > * { grid-column: 1; }
+  .awards-tongue { margin-bottom: 1.3rem; }
+  .awards-guest { grid-column: 2; grid-row: 1 / 9; align-self: end; width: clamp(6.2rem, 19vw, 10rem); margin: 0 clamp(.6rem, 4vw, 3rem) -3px 0; padding: 0; }
+}
+/* Wide enough for the number to stand beside its words. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .awards-piece { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2rem, 6vw, 4rem); align-content: center; }
+  .awards-number { --high: 10rem; grid-row: 1 / 9; align-self: center; margin: 0; min-width: 17rem; }
+  .awards-piece > p { grid-column: 2; }
+}
+@media (max-width: 699px) {
+  .awards-articles a { grid-template-columns: 1fr auto; row-gap: .3rem; padding: .9rem 1.1rem 1.9rem 1.3rem; }
+  .awards-year { font-size: 2.9rem; }
+  .awards-source { grid-column: 1 / 3; grid-row: 2; font-size: 1.1rem; padding: 0; }
+  html[lang="th"] .awards-source { line-height: 1.55; }
+}
+/* Very large letters, or the page zoomed on a phone: everything on a cloth stands one below the other, and the longest name still fits on a line. */
+@media (max-width: 17em) {
+  .awards-articles li:nth-child(n) { margin-inline: 0; }
+  .awards-articles a { grid-template-columns: minmax(0, 1fr); padding-inline: 1rem .8rem; }
+  .awards-year { font-size: min(2.9rem, 17vw); }
+  .awards-source { grid-column: 1; grid-row: auto; font-size: min(1.1rem, 7.4vw); overflow-wrap: anywhere; }
+  .awards-how { justify-self: start; margin-top: .3rem; }
+}

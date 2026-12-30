@@ -1,0 +1,43 @@
+/* The end of the day: the sun goes down into the hands of the emblem. */
+.footer { position: relative; z-index: 2; background: var(--ink); color: var(--bone); box-shadow: 0 2px var(--ink); }        /* A page is rarely a whole number of pixels high. Without the shadow the rest shows as a light line at the very bottom. */
+.footer-scene { position: relative; height: 185vh; height: 185lvh; }
+.footer-view { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: clip; }
+.footer-sky { position: absolute; inset: 0; background: url('../img/painting-dusk.webp') center / cover no-repeat; }
+.footer-sky.is-live { background: none; }
+.footer-sky canvas { width: 100%; height: 100%; }
+/* The emblem's ball sits at 50% across and 42% down. js/footer.js puts the sun behind it. */
+.footer-hands { --w: min(43rem, 88vw, 74vh); position: absolute; left: 50%; top: 42%; width: var(--w); margin-left: calc(var(--w) * -.5); margin-top: calc(var(--w) * -.5095); color: var(--bone); -webkit-tap-highlight-color: transparent; }
+.footer-hands .mark { width: 100%; stroke-width: .5; }
+/* js/footer.js writes SVG transforms with their own pivots, so the CSS pivots used in the header are switched off. */
+.footer-hands .mark g { transition: none; transform-origin: 0 0; will-change: transform; }
+.footer-hands .mark-ball use:last-child { fill: #4a0c2c; stroke: #4a0c2c; }
+.footer-hands:focus-visible { outline-color: var(--gold); outline-offset: 0; }
+
+.footer-ground { position: relative; padding-block: clamp(2rem, 6vw, 5rem) max(2rem, env(safe-area-inset-bottom)); }
+.footer-ground .head { max-width: 12em; font-size: min(var(--size-head), 10vw); }
+.footer-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 7rem); margin-top: clamp(2.5rem, 6vw, 5rem); }
+.footer-cols address { font-style: normal; }
+.footer-cols address p + p { margin-top: .9em; }
+.footer-cols ul { list-style: none; padding: 0; display: grid; align-content: start; gap: .1rem; }
+.footer-cols li a { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(50% + .85em) / 0 1.5px no-repeat; transition: background-size .4s var(--out); }
+.footer-cols li a::after { content: ''; position: absolute; inset: 0 -.6rem; }
+.footer-cols .footer-call { font: 300 min(var(--size-title), 6.8vw)/1.3 var(--display); white-space: nowrap; background-position: 0 94%; }
+.footer :focus-visible { outline-color: var(--gold); }
+.footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; margin-top: clamp(3rem, 7vw, 6rem); padding-top: 1.75rem; position: relative; }
+.footer-end::before { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, var(--check)); background-size: 15rem 100%; }
+.footer-end .small { color: #cdb9c6; max-width: 46em; }
+.footer .switch::before { background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1.5px rgb(246 236 230 / .5); }
+.footer .switch-handle { fill: #e2467a; }
+.footer .switch-steam { stroke: var(--bone); }
+@media (hover: hover) and (pointer: fine) { .footer-cols li a:hover { background-size: 100% 1.5px; } }
+@media (max-width: 800px) {
+  .footer-cols { grid-template-columns: 1.35fr 1fr; gap: 2.25rem 1.5rem; }
+  .footer-cols address { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .footer-scene { height: 100vh; height: 100svh; } }
+/* Very large text: one column. */
+@media (max-width: 17em) { .footer-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 345px) {
+  .footer-cols { column-gap: 1rem; }
+  .footer-cols .footer-call { font-size: 6.3vw; }
+}

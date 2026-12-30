@@ -1,0 +1,384 @@
+/*
+  Book a time. The black shelf of the seven day colours is the calendar: each compress is the head of its column, the light
+  stands behind the day that is chosen, and the label with the name hangs at the right in front of the dark.
+  js/book.js moves the compresses, the light, the patches of cloth and the label.
+*/
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #ffd63f; }
+
+/* ------------------------------------------------------------------ the page is the night itself, up to the header */
+html:has(.is-book) { background: var(--night); }
+.is-book { background: var(--night); color: var(--bone); }
+.is-book .header { color: var(--bone); }
+.is-book .header::before { opacity: 1; background: var(--night); box-shadow: none; }
+.is-book .brand { transform: none; }
+.is-book .header nav a::after { background: #e2467a; }
+.is-book .header .switch::before { background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1.5px rgb(246 236 230 / .5); }
+.is-book .header .switch-handle { fill: var(--dye, #e2467a); }
+.is-book .header .switch-steam { stroke: var(--bone); }
+.is-book .skip { background: var(--bone); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .is-book .header .switch:hover::before { box-shadow: inset 0 0 0 1.5px var(--bone); } }
+
+.book {
+  --dye: #c4124a; --deep: #8f1246; --dye-ink: #fff; --glow: #ffd63f; --faint: rgb(246 236 230 / .81);
+  --cotton: repeating-linear-gradient(-38deg, #fffdf8 0 3px, #cbbdb2 3px 4px, #f1e9dc 4px 7px);
+  --cell: 3.25rem; --ball: 4.6rem; --slot: 3rem; --write: 2.8rem;
+  position: relative; isolation: isolate; overflow: clip; min-height: 100vh; min-height: 100svh; padding: calc(var(--header) + 1.25rem) 0 4rem;
+}
+html.js:not(.is-ready) .book, .book.is-coming { visibility: hidden; }        /* nothing flashes up before it can arrive */
+.book [hidden] { display: none !important; }
+.book :focus-visible { outline-color: var(--gold); }
+.book fieldset { border: 0; padding: 0; min-width: 0; }
+.book legend { padding: 0; }
+.book h3 { font: 400 var(--size-small)/1.5 var(--text); color: var(--faint); }
+
+/* the light behind the compress of the chosen day */
+.book-light { position: absolute; z-index: -1; left: 0; top: 0; --size: min(150vw, 66rem); width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); pointer-events: none; opacity: 0; will-change: transform; transition: --glow .8s ease, opacity .9s ease;
+  background: radial-gradient(closest-side, var(--glow), color-mix(in srgb, var(--glow) 58%, transparent) 22%, color-mix(in srgb, var(--glow) 26%, transparent) 48%, color-mix(in srgb, var(--glow) 8%, transparent) 75%, transparent); }
+.book.is-lit .book-light { opacity: .36; }
+.book.is-asleep .book-light, .book.is-done .book-light { opacity: 0; }
+
+/* ------------------------------------------------------------------ the order on a phone: one column */
+.book-form { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2.75rem; }
+
+.book-top { display: grid; justify-items: start; gap: .5rem; }
+.book-top h1 { font-size: clamp(2.6rem, 11.5vw, 3.6rem); }
+.book-word { width: 100%; min-width: 0; }
+.book-keep { display: inline-block; }
+.book-lead { font-size: 1.15rem; line-height: 1.5; max-width: 25em; text-wrap: balance; }
+html[lang="th"] .book-lead { line-height: 1.75; }
+.book-help { padding-block: .3em; font-size: var(--size-small); }
+
+/* what was booked on this device: one slim line */
+.book-mine { display: grid; gap: .5rem; }
+.book-mine-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; font-size: var(--size-small); line-height: 1.5; }
+.book-ticket { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem 0 0; gap: .7rem; border-radius: 3px; background: rgb(246 236 230 / .1); font-weight: 500; white-space: nowrap; transition: transform .16s var(--out), background-color .2s ease; }
+.book-ticket:active { transform: scale(.97); }
+.book-swatch { align-self: stretch; width: .85rem; border-radius: 3px 0 0 3px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .22) 0 1.5px, transparent 1.5px 7px), repeating-linear-gradient(rgb(255 255 255 / .22) 0 1.5px, transparent 1.5px 7px), var(--dye); }
+.book-ticket-act { font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+
+/* ------------------------------------------------------------------ the wish: a cotton cord lies under what is chosen */
+.book-wish { display: grid; gap: 1.6rem; }
+.book-wish legend { font-size: var(--size-small); color: var(--faint); line-height: 1.5; }
+/* Two next to each other, or one, if the letters are set very large. The times below do the same with four. */
+.book-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(7.4rem, (100% - 1.5rem) / 2)), 1fr)); column-gap: 1.5rem; }
+.book-option { position: relative; display: block; width: fit-content; padding: .62rem 0 .3rem; cursor: pointer; color: var(--faint); line-height: 1.4; transition: color .2s ease; }
+.book-option::before { content: ''; position: absolute; inset: 0 -.35rem; }        /* a short word like "Foot" still fills a fingertip */
+.book-option input { position: absolute; left: 0; top: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.book-option > span { position: relative; display: inline-block; padding-bottom: .5rem; white-space: nowrap; font-weight: 500; transition: transform .16s var(--out); transform-origin: 0 50%; }
+.book-option > span::after { content: ''; position: absolute; inset: auto 0 0; height: 5px; border-radius: 5px; background: var(--cotton); clip-path: inset(0 100% 0 0); transition: clip-path .16s var(--out); }
+.book-option small { display: block; font-size: var(--size-small); line-height: 1.5; }
+.book-option:has(input:checked) { color: var(--bone); }
+.book-option input:checked + span::after { clip-path: inset(0); transition-duration: .28s; }
+.book-option input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 5px; border-radius: 2px; }
+.book-option:active > span { transform: scale(.97); }
+.book-more { margin-top: .35rem; color: var(--faint); }
+.book-more a, .book-care a { padding-block: .65em; text-underline-offset: .25em; text-decoration-thickness: 1px; color: var(--bone); }
+
+/* ------------------------------------------------------------------ the calendar */
+.book-calendar { min-width: 0; }
+.book-month { display: flex; align-items: center; min-height: 2.75rem; }
+.book-month h2 { flex: 1; font-size: clamp(1.3rem, 6.4vw, 1.6rem); line-height: 1.2; letter-spacing: -.02em; }
+html[lang="th"] .book-month h2 { line-height: 1.45; letter-spacing: 0; }
+.book-turn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 3px; transition: transform .16s var(--out), opacity .2s ease, background-color .2s ease; touch-action: manipulation; }
+.book-turn:last-child { margin-right: -.5rem; }
+.book-turn svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.book-turn:not(:disabled):active { transform: scale(.9); }
+.book-turn:disabled { opacity: .26; cursor: default; }
+
+/* The shelf is polished, so each compress has a faint reflection. The name of the day is written over it. */
+.book-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-top: calc(var(--ball) * .34); -webkit-user-select: none; user-select: none; }
+.book-head { display: grid; justify-items: center; cursor: pointer; }
+.book-ball { position: relative; display: block; width: min(calc(var(--ball) * .727), 88%); opacity: 0; transition: opacity .12s linear; }
+.book-head.is-in .book-ball { opacity: 1; }
+.book-ball img { width: 100%; height: auto; transform-origin: 50% 100%; -webkit-user-drag: none; }
+.book-ball .book-mirror { position: absolute; left: 0; top: 0; opacity: .3; transform: scaleY(-1); -webkit-mask-image: linear-gradient(to top, #000, transparent 38%); mask-image: linear-gradient(to top, #000, transparent 38%); pointer-events: none; }
+.book-name { position: relative; margin-top: .55rem; font-size: min(var(--size-small), 3.9vw); font-weight: 500; line-height: 1.5; color: var(--faint); transition: color .3s ease; }
+.book-head.is-on .book-name { color: var(--glow); }
+
+.book-sheet { position: relative; margin-top: .25rem; touch-action: pan-y; }
+.book-page { position: relative; min-height: calc(var(--cell) * 6); }
+.book-page.is-old { position: absolute; inset: 0; pointer-events: none; }
+.book-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.book-row > * { height: var(--cell); }
+.book-day { position: relative; width: 100%; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.book-date { position: relative; display: block; width: fit-content; margin-inline: auto; white-space: nowrap; font: 300 min(6.6vw, clamp(1.3rem, min(1.7vw, 2.9vh), 1.7rem))/1.25 var(--display); transition: color .12s ease, transform .16s var(--out); }
+.book-day:active .book-date { transform: scale(.92); }
+.book-date small { font: 400 min(3.7vw, .72rem)/1 var(--text); letter-spacing: 0; }
+/* Eight hours, eight stitches. Those that are sewn are taken. */
+.book-fill { position: relative; top: -.3rem; display: flex; justify-content: center; gap: clamp(2.2px, .26vw, 4px); height: .5rem; margin-top: .3rem; transition: color .12s ease; }
+.book-fill i { width: 2px; height: 100%; border-radius: 1px; background: currentColor; opacity: .5; transform: scaleY(.25); transition: transform .45s var(--out), opacity .3s ease; }
+.book-fill i.is-on { opacity: 1; transform: skewX(-24deg); }
+.book-day::before { content: ''; position: absolute; inset: 1px 3px; border-radius: 4px; background: rgb(246 236 230 / .12); opacity: 0; transition: opacity .16s ease; }
+.book-day[aria-disabled="true"] { cursor: default; color: rgb(246 236 230 / .5); }
+.book-day[aria-disabled="true"]:active .book-date { transform: none; }
+.book-day.is-out { color: rgb(246 236 230 / .3); }
+.book-day.is-out .book-fill { visibility: hidden; }
+/* today: a ring of small stitches */
+.book-day[aria-current] .book-date::after { content: ''; position: absolute; left: 50%; top: 50%; --ring: min(11.8vw, 2.35rem); width: var(--ring); height: var(--ring); margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2); background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' pathLength='72' stroke-dasharray='2.4 2.1'/%3E%3C/svg%3E") 50% / 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' pathLength='72' stroke-dasharray='2.4 2.1'/%3E%3C/svg%3E") 50% / 100% no-repeat; }
+.book-day[aria-selected="true"] { color: var(--dye-ink); transition: color .12s ease .13s; }
+.book-day:focus-visible { outline-offset: -2px; z-index: 2; }
+
+/* A patch of cloth in the colour of the day, sewn on along its edge. js/book.js lays it under the chosen day and the chosen time. */
+.book-patch { position: absolute; left: 0; top: 0; z-index: 0; opacity: 0; pointer-events: none; }
+.book-patch > span { position: absolute; inset: 1px 3px; border-radius: 4px; transition: background-color .3s ease;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / .17) 0 1.5px, transparent 1.5px 11px), repeating-linear-gradient(rgb(255 255 255 / .17) 0 1.5px, transparent 1.5px 11px), linear-gradient(rgb(255 255 255 / .1), rgb(0 0 0 / .08)) var(--dye); }
+.book-hours .book-patch > span { inset: 0; }
+.book-patch svg { position: absolute; inset: 3.5px; width: calc(100% - 7px); height: calc(100% - 7px); overflow: visible; }
+.book-patch rect { fill: none; stroke: var(--dye-ink); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1.9 1.673; opacity: .82; }
+.book-days { position: relative; z-index: 1; }
+
+/* ------------------------------------------------------------------ the times */
+.book-times legend { font: 300 clamp(1.85rem, 2.5vw, 2.6rem)/1.16 var(--display); letter-spacing: -.02em; }
+.book-times legend > span { display: block; }
+html[lang="th"] .book-times legend { line-height: 1.42; letter-spacing: 0; }
+.book-weekday { color: var(--glow); transition: color .3s ease; }
+.book-place { margin-top: .55rem; font-size: var(--size-small); line-height: 1.55; color: var(--faint); text-wrap: balance; }
+html[lang="th"] .book-place { line-height: 1.75; margin-top: .2rem; }
+.book-hours { position: relative; isolation: isolate; margin-top: 1.1rem; }
+.book-part + .book-part { margin-top: .85rem; }
+.book-part h3 { margin-bottom: .4rem; }
+.book-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(3.6rem, (100% - 1.5rem) / 4), 1fr)); gap: .5rem; }
+/* A free time is lit by the light of the day. */
+.book-start { position: relative; display: grid; place-items: center; height: var(--slot); cursor: pointer; touch-action: manipulation; }
+.book-start input { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.book-start::before { content: ''; position: absolute; inset: 0; border-radius: 4px; background: color-mix(in srgb, var(--glow) 12%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--glow) 58%, transparent); transition: transform .3s var(--out), opacity .22s ease, background-color .2s ease; transform-origin: 50% 72%; }
+.book-clock { position: relative; z-index: 2; font-size: 1.08rem; font-weight: 500; line-height: 1.3; transition: transform .3s var(--out), color .14s ease; }
+.book-start:has(input:checked) .book-clock { color: var(--dye-ink); transition-delay: 0s, .1s; }
+.book-start:not(:has(input:disabled)):active .book-clock { transform: scale(.94); }
+.book-start input:focus-visible ~ .book-clock::after { content: ''; position: absolute; inset: 0; }
+.book-start:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.book-start.is-in { animation: none; }
+.is-new .book-start { animation: light-up .22s var(--out) both; animation-delay: calc(var(--i) * 6ms); }
+@keyframes light-up { from { opacity: .3; transform: translateX(-.5rem); } }
+/* Taken: the light is out, the time is small, and a seam holds it shut. The same stitches as under the dates. */
+.book-start::after { content: ''; position: absolute; z-index: 1; left: .35rem; right: .35rem; bottom: .28rem; height: .95rem; clip-path: inset(-4px 100% -4px -4px); transition: clip-path .26s var(--out);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 16' fill='none' stroke-linecap='round'%3E%3Cpath d='M0 8.5h11' stroke='%23000' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='butt'/%3E%3Cpath d='M3.3 13.2 8.1 3.6' stroke='%23000' stroke-opacity='.6' stroke-width='3.6'/%3E%3Cpath d='M3 12.5 7.8 2.9' stroke='%23b7aaa0' stroke-width='2.5'/%3E%3Cpath d='M2.8 12.3 7.5 2.9' stroke='%23fffdf8' stroke-width='1.3'/%3E%3C/svg%3E") 0 50% / 11px 100% round; }
+.book-start:is([data-state="taken"], [data-state="closed"]) { cursor: default; }
+.book-start:is([data-state="taken"], [data-state="closed"])::before { opacity: 0; transform: scaleY(.04); }
+.book-start:is([data-state="taken"], [data-state="closed"]) .book-clock { color: rgb(246 236 230 / .56); transform: translateY(-.62rem) scale(.82); }
+.book-start[data-state="taken"]::after { clip-path: inset(-4px -4px -4px -4px); opacity: .85; }
+.book-start[data-state="closed"]::after { clip-path: none; height: 1.5px; bottom: .85rem; background: rgb(246 236 230 / .3); }
+/* The thread follows the needle, then it is pulled tight and the light goes out. */
+.book-start.is-sewing::after { transition: clip-path var(--each) linear var(--wait); opacity: 1; }
+.book-start.is-sewing::before { transition: transform .32s var(--out) calc(var(--wait) + var(--each) - 60ms), opacity .3s ease calc(var(--wait) + var(--each) - 60ms); }
+.book-start.is-sewing .book-clock { transition: transform .34s var(--out) var(--wait), color .3s ease calc(var(--wait) + var(--each) - 100ms); }
+.book-needle { position: absolute; z-index: 4; left: 0; bottom: .6rem; width: 2.2rem; height: 4px; margin-left: -1rem; pointer-events: none; transform-origin: 30% 50%; }
+.book-needle::before { content: ''; position: absolute; right: calc(100% - 5px); top: 1px; width: 1.1rem; height: 1.6px; border-radius: 1px; background: #fffdf8; transform: rotate(-9deg); transform-origin: 100% 50%; }
+.book-needle::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 3px 1px at 4px 50%, #4b4046 90%, transparent) no-repeat, linear-gradient(#fff, #c3cdd5 45%, #6d7983); clip-path: polygon(0 50%, 3% 12%, 14% 0, 62% 14%, 100% 50%, 62% 86%, 14% 100%, 3% 88%); }
+.book-none { font-size: var(--size-body); line-height: 1.6; text-wrap: pretty; }
+.book-none { margin-bottom: 1.25rem; } .book-none .link { margin-block: -.3em; }
+html[lang="th"] .book-none { line-height: 1.8; }
+
+.book-care { color: var(--faint); max-width: 40em; }
+.book-paper { display: none; }        /* only when the page is printed */
+
+/* ------------------------------------------------------------------ the label on its cord */
+.book-hang { --big: 9.5rem; position: relative; width: 100%; max-width: 30rem; margin-inline: auto; color: var(--ink); }
+.book-hang::before { content: ''; position: absolute; z-index: -1; left: 50%; top: calc(var(--big) * .55); --size: calc(var(--big) * 4.6); width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); opacity: 0; pointer-events: none; transition: --glow .8s ease, opacity .9s ease; background: radial-gradient(closest-side, var(--glow), color-mix(in srgb, var(--glow) 55%, transparent) 25%, color-mix(in srgb, var(--glow) 20%, transparent) 55%, transparent); }
+.book.is-lit .book-hang::before { opacity: .27; }
+.book.is-asleep .book-hang::before { opacity: 0; }
+.book-big { position: absolute; left: 50%; top: 0; width: calc(var(--big) * .727); height: var(--big); margin-left: calc(var(--big) * -.3635); transform-origin: 50% 60%; }
+.book-big img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.book-swing { position: relative; padding-top: calc(var(--big) * .9); }
+.book-cord { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; pointer-events: none; }
+/* bone-coloured cotton, cut like a luggage label, with a seam in the colour of the day */
+.book-label { --cut: 34; position: relative; isolation: isolate; padding: 3.1rem clamp(1.35rem, 6vw, 2rem) 1.35rem; scroll-margin-top: calc(var(--header) + 5rem); }
+.book-label::before { content: ''; position: absolute; z-index: -1; inset: 0; background: url(../img/cloth-linen.webp) 0 0 / 7.5rem, linear-gradient(172deg, #fffaf4, #f8efe8 45%, #ece0d6); background-blend-mode: multiply; clip-path: polygon(calc(var(--cut) * 1px) 0, calc(100% - var(--cut) * 1px) 0, 100% calc(var(--cut) * 1px), 100% 100%, 0 100%, 0 calc(var(--cut) * 1px)); }
+.book-edge { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--deep); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; transition: stroke .4s ease; }
+.book-label :focus-visible { outline-color: var(--silk); }
+.book-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; outline: none; }
+.book-title h2 { flex: 1 1 5em; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.015em; }
+html[lang="th"] .book-title h2 { line-height: 1.5; letter-spacing: 0; }
+.book-price { font-weight: 500; white-space: nowrap; }
+.book-sum { margin-top: .35rem; line-height: 1.5; }
+.book-sum > span { display: block; min-height: 1.5em; }
+html[lang="th"] .book-sum { line-height: 1.7; }
+html[lang="th"] .book-sum > span:not(.book-sum-time) { min-height: 1.7em; }
+.book .book-sum-time { position: relative; font: 300 clamp(1.85rem, 9.6vw, 2.35rem)/1.2 var(--display); letter-spacing: -.03em; min-height: 1.2em; font-variant-numeric: tabular-nums; }
+/* No time yet: a line of stitches keeps its place. */
+.book-sum-time:empty::before { content: ''; position: absolute; left: 0; bottom: .42em; width: 5.2em; height: 2px; background: repeating-linear-gradient(90deg, rgb(42 14 38 / .42) 0 9px, transparent 9px 15px); }
+.book-sum-what { font-size: .92rem; }
+
+.book-line { margin-top: .8rem; }
+.book-field { position: relative; display: block; cursor: text; }
+.book-field > span { display: block; font-size: .92rem; line-height: 1.4; }
+html[lang="th"] .book-field > span { line-height: 1.6; }
+.book-field :is(input, textarea) { display: block; width: 100%; height: var(--write); padding: .2rem 0 .3rem; border: 0; border-radius: 0; background: none; font: 300 1.4rem/1.35 var(--display); color: var(--ink); outline: none; resize: none; -webkit-appearance: none; appearance: none; }
+html[lang="th"] .book-field :is(input, textarea) { line-height: 1.5; }
+.book-field textarea { font: 400 1.05rem/1.5 var(--text); padding: .55rem 0 .3rem; overflow-y: auto; }
+/* One writes on a running stitch. A coloured thread is pulled through it where one is writing. */
+.book-field::before, .book-field::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: repeating-linear-gradient(90deg, rgb(42 14 38 / .58) 0 9px, transparent 9px 15px); pointer-events: none; }
+.book-field::after { height: 3px; background: repeating-linear-gradient(90deg, var(--silk) 0 9px, transparent 9px 15px); clip-path: inset(0 100% 0 0); transition: clip-path .2s var(--out); }
+.book-field:focus-within::after { clip-path: inset(0); transition-duration: .5s; }
+.book-field:has([aria-invalid="true"])::after { clip-path: inset(0); }
+.book-field :is(input, textarea):-webkit-autofill { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); transition: background-color 99999s linear 99999s; }
+.book-line { position: relative; }
+.book-line > p { margin-top: .3rem; font-size: .88rem; line-height: 1.4; min-height: 1.4em; }        /* what a line is for and what is wrong with it share one place, so nothing moves */
+#book-name-wrong { position: absolute; right: 0; top: 0; margin: 0; pointer-events: none; }
+html[lang="th"] .book-line > p { font-size: .9rem; line-height: 1.6; min-height: 1.6em; }
+.book-why { color: var(--ink-soft); }
+.book-wrong { color: #a80f3f; font-weight: 500; }
+
+.book-send { width: 100%; margin-top: 1rem; }
+.book-send.is-waiting { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgb(42 14 38 / .55); }
+.book-send:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* While the booking is on its way a thread runs round the button. */
+.book-send .book-thread { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); overflow: visible; fill: none; stroke: #ffd9e4; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 8 7; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.book-send[aria-busy="true"] { cursor: progress; background: var(--silk-deep); }
+.book-send[aria-busy="true"] .book-thread { opacity: 1; animation: sew-round .55s linear infinite; }
+@keyframes sew-round { to { stroke-dashoffset: -15; } }
+.is-busy :is(.book-wish, .book-calendar, .book-times) { opacity: .5; }
+.book-wish, .book-calendar, .book-times { transition: opacity .25s ease; }
+.book-fine { display: grid; margin-top: .7rem; }
+.book-fine > p { grid-area: 1 / 1; font-size: .88rem; line-height: 1.45; }
+html[lang="th"] .book-fine > p { line-height: 1.65; }
+.book-private { color: var(--ink-soft); }
+.book-trouble { color: #a80f3f; font-weight: 500; }
+.book-trouble:not(:empty) + .book-private { visibility: hidden; }
+
+/* The server does not answer: then the label says so, and how else to book. */
+.book-off { line-height: 1.55; }
+html[lang="th"] .book-off { line-height: 1.75; }
+.book-off-title { font: 300 1.7rem/1.25 var(--display); letter-spacing: -.015em; text-wrap: balance; margin-bottom: .6rem; }
+html[lang="th"] .book-off-title { line-height: 1.5; letter-spacing: 0; }
+.book-off-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: 1.2rem; }
+.is-asleep .book-label > :not(.book-edge, .book-off) { display: none; }
+.is-asleep .book-label { padding-bottom: 1.9rem; }
+.is-asleep .book-hang { order: -1; }
+.is-asleep .book-top { order: -2; }
+/* The connection broke while somebody was writing: a short word in the place of the small print is enough. */
+.book:not(.is-asleep) .book-off { margin-top: .6rem; }
+.book:not(.is-asleep) .book-label:has(.book-off:not([hidden])) .book-private, .book:not(.is-asleep) .book-off :is(p:not(.book-off-title, .book-off-acts), a[target]) { display: none; }
+.book:not(.is-asleep) .book-off-title { font: 500 .92rem/1.45 var(--text); letter-spacing: 0; margin: 0; }
+.book:not(.is-asleep) .book-off-acts { flex-wrap: nowrap; gap: 1.2rem; margin-top: .35rem; font-size: var(--size-small); white-space: nowrap; }
+.book:not(.is-asleep) .book-off-acts .button { min-height: 2.75rem; padding: .4em 1em; font-size: inherit; }
+.is-asleep :is(.book-wish, .book-calendar, .book-times) { opacity: .42; }
+.is-asleep .book-care { display: none; }
+/* Until the times are known their places are there, unlit. */
+.book:not(.is-live) .book-start::before { opacity: .35; }
+
+/* ------------------------------------------------------------------ booked: the finished label */
+.book-done { outline: none; }
+.book-done > * + * { margin-top: 2rem; }
+.book-done h2 { font-size: clamp(2.6rem, 11.5vw, 3.6rem); }
+.book-done .book-label { padding-top: 3.4rem; padding-bottom: 1.9rem; }
+.book-done-name { min-height: 5.5rem; display: block; }
+.book-done-name.is-plain { font: 300 clamp(2.2rem, 11vw, 3.6rem)/1.3 var(--display); color: var(--deep); overflow-wrap: anywhere; text-wrap: balance; }
+.book-done-name.is-plain:lang(th) { line-height: 1.5; }
+.book-done-name.is-plain.is-long { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+.book-done-facts { display: grid; gap: .9rem 2rem; margin-top: 1.1rem; padding-top: 1.35rem; background: repeating-linear-gradient(90deg, rgb(42 14 38 / .42) 0 9px, transparent 9px 15px) 0 0 / 100% 2px no-repeat; }
+.book-done-facts dt { font-size: var(--size-small); color: var(--ink-soft); line-height: 1.5; }
+.book-done-facts dd { margin: 0; font-weight: 500; line-height: 1.45; }
+html[lang="th"] .book-done-facts dd { line-height: 1.7; }
+.book-done-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.75rem; max-width: 34rem; }
+.book-done-acts > .button { margin-right: .25rem; }
+.book-done-acts > i { flex: 1 0 100%; height: 0; margin-top: -.9rem; }
+.book-sure { flex: 1 0 100%; font: 300 1.7rem/1.3 var(--display); }
+html[lang="th"] .book-sure { line-height: 1.5; }
+.book-sorry { flex: 1 0 100%; min-height: 1.5em; color: #ffc4d3; }
+
+/* ------------------------------------------------------------------ the bar at the foot of a phone */
+.book-bar { position: fixed; z-index: 40; inset: auto 0 0; visibility: hidden; transform: translateY(110%); transition: transform .2s var(--out), visibility 0s .2s; background: var(--night); }
+.book-bar.is-on { visibility: visible; transform: none; transition: transform .32s var(--out), visibility 0s; }
+.book-bar button { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3.75rem; padding: .9rem var(--gutter) max(.7rem, env(safe-area-inset-bottom)); color: var(--dye-ink); font-weight: 500; line-height: 1.4;
+  background: repeating-linear-gradient(90deg, var(--dye-ink) 0 9px, transparent 9px 15px) 0 5px / 100% 1.5px no-repeat, var(--dye); transition: background-color .3s ease; }
+.book-bar-do { white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
+.book-bar button:active > span { transform: scale(.98); }
+.book-bar button:focus-visible { outline-offset: -5px; outline-color: var(--dye-ink); }
+
+/* ------------------------------------------------------------------ a tablet, or a phone held sideways: the label beside the rest */
+/* All widths are in em, so that somebody with large letters gets the page for a smaller window. js/book.js uses two of them too. */
+/* On a phone how long and how many stand side by side, so that the calendar comes into view sooner. */
+@media (min-width: 21.25em) and (max-width: 37.4375em) {
+  .book-wish { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; } .book-kind { grid-column: 1 / -1; }
+  :is(.book-minutes, .book-people) .book-options { grid-template-columns: minmax(0, 1fr); } .book-more { max-width: 11em; text-wrap: balance; }
+}
+@media (min-width: 37.5em) and (max-width: 47.4375em) { .book-options { grid-template-columns: repeat(4, max-content); column-gap: 2rem; } .book-done-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 47.5em) {
+  .book-form { grid-template: 'top top' auto 'wish wish' auto 'days tag' auto 'times tag' 1fr 'care care' auto / minmax(0, 1.08fr) minmax(0, 1fr); column-gap: clamp(1.75rem, 4vw, 3.5rem); row-gap: 2.25rem; }
+  .book-top { grid-area: top; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: clamp(1.75rem, 3vw, 3rem); }
+  .book-top h1 { font-size: clamp(3rem, min(5vw, 8.4vh), 5rem); white-space: nowrap; }
+  .book-word { padding-bottom: .5rem; } .book-help { margin-bottom: .55rem; }
+  .book-wish { grid-area: wish; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2.5rem; }
+  .book-options { grid-template-columns: none; grid-auto-flow: column; justify-content: start; column-gap: clamp(1.2rem, 2vw, 2.1rem); }
+  .book-month h2 { font-size: clamp(1.6rem, 2.1vw, 2.15rem); }
+  .book-calendar { grid-area: days; } .book-times { grid-area: times; } .book-care { grid-area: care; } .book-hang { grid-area: tag; align-self: start; }
+  .is-asleep :is(.book-top, .book-hang) { order: 0; }
+  .book-done { display: grid; grid-template: 'word tag' auto 'acts tag' 1fr / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+  .book-done > * + * { margin-top: 0; }
+  .book-done h2 { grid-area: word; font-size: var(--size-head); padding-top: clamp(1rem, 12vh, 8rem); } .book-done .book-hang { grid-area: tag; max-width: 40rem; } .book-done-acts { grid-area: acts; margin-top: 2.25rem; }
+  .book-done .book-label { padding-inline: clamp(1.75rem, 3.4vw, 3rem); }
+  .book-done-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ------------------------------------------------------------------ a laptop: all of it at one glance. The sizes follow the height of the window. */
+@media (min-width: 73.75em) {
+  .book { --cell: clamp(2.7rem, 5.7vh, 4.4rem); --ball: clamp(4.7rem, 11.4vh, 9rem); --slot: clamp(2.6rem, 5.1vh, 3.5rem); --write: clamp(2.15rem, 4.3vh, 2.9rem); padding: var(--header) 0 0; }
+  .book-form { min-height: calc(100vh - var(--header)); min-height: calc(100svh - var(--header)); padding-bottom: clamp(.75rem, 2.4vh, 2rem);
+    grid-template: 'top top tag' auto 'wish wish tag' auto 'days times tag' auto 'care care tag' 1fr / minmax(0, 1fr) clamp(18rem, 20vw, 22rem) clamp(21.5rem, 24.5vw, 27rem); column-gap: clamp(2.25rem, 3.6vw, 4.25rem); row-gap: clamp(.7rem, 1.9vh, 2.25rem); }
+  .book-top { padding-top: clamp(.4rem, 2vh, 2rem); column-gap: clamp(1.5rem, 2.6vw, 3rem); }
+  .book-top h1 { font-size: clamp(3rem, min(4.6vw, 8.4vh), 5rem); }
+  html[lang="th"] .book-top { padding-top: clamp(0rem, 1.2vh, 2rem); }
+  .book-help { justify-self: end; }
+  .book-wish { gap: 1rem 1.25rem; } .book-wish fieldset { flex: none; max-width: 100%; }
+  .book-options { column-gap: clamp(1.1rem, 1.35vw, 1.6rem); font-size: clamp(1rem, .5rem + .65vw, 1.15rem); }
+  .book-option { padding-top: .45rem; }
+  .book-option small { margin-top: .2rem; }
+  .book-hang { --room: 1; align-self: stretch; max-width: none; margin-top: .75rem; }
+  .book-more { margin-top: .05rem; white-space: nowrap; }
+  .book-lead { font-size: clamp(1rem, .35rem + .82vw, 1.2rem); }
+  .book-times { display: grid; grid-template-rows: auto auto 1fr; align-content: start; }
+  /* The name of the day stands beside the shelf, its times beside the dates. */
+  .book-times legend { padding-top: .35rem; min-height: calc(2.75rem + var(--ball) * 1.34 - 1.55rem - .9rem); display: flex; flex-direction: column; justify-content: flex-end; }
+  .book-care { align-self: end; }
+  .book-none { font-size: var(--size-small); margin-bottom: .6rem; } .book-hours:has(.book-none:not([hidden])) { margin-top: .7rem; } .book-hours:has(.book-none:not([hidden])) :is(.book-part + .book-part, .book-list) { margin-top: .3rem; row-gap: .15rem; } .book-hours:has(.book-none:not([hidden])) .book-part h3 { display: none; }
+  .book-label { padding: 2.9rem clamp(1.6rem, 2.1vw, 2.35rem) 1.25rem; }
+  .book-done .book-hang { --room: 0; --big: clamp(9rem, 32vh, 20rem); margin-top: 0; max-width: clamp(34rem, 43vw, 47rem); justify-self: end; }
+  .book-done h2 { align-self: end; padding-top: 0; } .book-done-acts { align-self: start; align-content: flex-start; min-height: 9.25rem; }        /* as high as with the question in it, so nothing moves */
+  .book-done { min-height: calc(100vh - var(--header)); min-height: calc(100svh - var(--header)); padding-bottom: 3vh; align-content: center; grid-template-rows: auto auto; }
+}
+/* A tablet held sideways: "more than two" goes on in a second line, so that the three questions have room beside each other. */
+@media (min-width: 73.75em) and (max-width: 79.9375em) { .book-more { width: 0; min-width: 100%; white-space: normal; line-height: 1.4; } }
+@media (min-width: 73.75em) and (max-height: 940px) {
+  .book-label { padding-top: 2.75rem; } .book-line { margin-top: .6rem; } .book-send { margin-top: .85rem; }
+  .book-title h2 { font-size: 1.4rem; } .book-sum { font-size: 1.05rem; } .book .book-sum-time { font-size: 2.15rem; }
+}
+@media (min-width: 73.75em) and (max-height: 870px) {
+  .book { --cell: 2.7rem; --ball: clamp(4rem, 9.9vh, 9rem); } .book-form { row-gap: clamp(.4rem, 1.4vh, 2.25rem); } .book-top, html[lang="th"] .book-top { padding-top: .2rem; }
+  .book-label { padding-top: 2.7rem; padding-bottom: 1rem; }
+  .book-title h2 { font-size: 1.3rem; } .book-sum { margin-top: .1rem; font-size: 1rem; } .book .book-sum-time { font-size: 2rem; }
+  .book-line { margin-top: .45rem; } .book-line > p { margin-top: .2rem; } .book-fine { margin-top: .5rem; } .book-fine > p { font-size: .84rem; }
+  html[lang="th"] :is(.book-field > span, .book-line > p) { line-height: 1.5; min-height: 0; } html[lang="th"] .book-sum { line-height: 1.6; } html[lang="th"] .book-sum > span:not(.book-sum-time) { min-height: 1.6em; } html[lang="th"] .book-fine > p { line-height: 1.55; }
+  .book-hang { margin-top: .4rem; } .book-send { min-height: 2.9rem; margin-top: .7rem; } .book-field :is(input, textarea) { font-size: 1.25rem; } .book-field textarea { font-size: 1rem; padding-top: .4rem; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .book-option:hover { color: var(--bone); }
+  .book-turn:not(:disabled):hover { background: rgb(246 236 230 / .12); }
+  .book-day:not([aria-disabled="true"], [aria-selected="true"]):hover::before { opacity: 1; }
+  .book-start[data-state="free"]:not(:has(input:checked)):hover::before { background-color: color-mix(in srgb, var(--glow) 30%, transparent); }
+  .book-ticket:hover { background-color: rgb(246 236 230 / .2); }
+  .book-send.is-waiting:hover { background: rgb(42 14 38 / .08); color: var(--ink); }
+}
+
+/* The word “massage” stands above them already. Where it does not fit it is left out here. */
+@media (max-width: 22.4375em), (min-width: 73.75em) and (max-width: 101.1875em) { .book-kind .book-long { display: none; } }
+
+/* Windows high contrast mode takes away the cloth, so what is chosen gets a frame. */
+@media (forced-colors: active) {
+  .book-day[aria-selected="true"], .book-start:has(input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+  .book-start[data-state="free"] { border: 1px solid; } .book-label { border: 1px solid; } .book-option input:checked + span { text-decoration: underline; text-decoration-thickness: 3px; }
+  .book-field :is(input, textarea) { border-bottom: 1px solid; } .book-field :is(input, textarea):focus { outline: 2px solid Highlight; }
+  .book-day[aria-disabled="true"] { color: GrayText; } .book-day[aria-current] .book-date { text-decoration: underline; }
+  .is-book .header .switch { color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) { .book *, .book *::before, .book *::after { transition-delay: 0s !important; } .book-send[aria-busy="true"] .book-thread { animation: none; } .is-new .book-start { animation: none; } }
+/* On paper: the finished label or, as long as nothing is booked, how to book by phone. */
+@media print {
+  html, .is-book, .book, .book-label { color: #000; background: none !important; }
+  .header, .book-form > :not(.book-top, .book-paper), .book-lead, .book-help, .book-done-acts, .book-bar, .book-light, .book-big, .book-cord, .book-edge, .book-hang::before, .book-label::before, .sew canvas, .sew-grains { display: none !important; }
+  .book-form:not([hidden]) { display: block; min-height: 0; } .book-paper { display: block; margin-top: 1rem; font-size: 1.3rem; } .book :is(a, button) { color: #000; }
+  /* The name in letters, because the stitches are as wide as the window. */
+  .book-done:not([hidden]) { display: block; min-height: 0; } .book-done .book-label { margin-top: 1.5rem; padding: 1.5rem 2rem; border: 2px dashed; } .sew .sew-text { position: static; color: #000; font: 300 2.6rem/1.4 var(--display) !important; } .sew-text > span { white-space: normal; }
+}

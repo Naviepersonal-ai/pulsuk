@@ -1,0 +1,27 @@
+// The settings for Cloudflare. "Put online.command" uses them. What each one means: developers.cloudflare.com/workers/wrangler/configuration
+{
+  "name": "pulsuk",        // the beginning of the address: pulsuk.….workers.dev
+  "main": "online.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,        // nobody can open old versions
+  "observability": { "enabled": false },        // no log of the visitors
+  "send_metrics": false,
+
+  // The pages. "Put online.command" copies them into the folder public first, and only them.
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS",
+    "html_handling": "none",        // book.html keeps its name, _redirects takes care of the first page
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // The bookings. Do not change the word Bookings here, or they are gone.
+  "durable_objects": {
+    "bindings": [{ "name": "BOOKINGS", "class_name": "Bookings" }],
+    "code_update_strategy": { "mode": "immediate" }        // new opening hours count for the server at the same moment as for the pages
+  },
+  "exports": { "Bookings": { "type": "durable-object", "storage": "sqlite" } },
+  "secrets": { "required": ["LIST_PIN"] }        // the group's code for the list
+}

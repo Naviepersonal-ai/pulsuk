@@ -1,0 +1,70 @@
+/* Contact: the telephone number and the LINE code, cross-stitched on yellow cotton. js/contact.js does the stitching. */
+.contact {
+  --cotton: #ffdb7d; --tooth: 10px; --cloth: var(--cloth-holes, linear-gradient(transparent, transparent));
+  position: relative; z-index: 3; padding-block: clamp(5rem, 9vw, 8.5rem) clamp(5.5rem, 10vw, 9.5rem);
+  overflow-x: clip;        /* the stitched number keeps its old width for a moment after a phone has been turned. It must not make the page wider */
+  background: var(--cloth) var(--cloth-x, 0) var(--cloth-y, 0) / var(--cloth-size, auto) var(--cotton);
+}
+@media (max-width: 1100px) { .contact { --tooth: 7px; } }
+/* Cut with little teeth above and below, like the sheets of "How it's made". The weave runs on into them. */
+.contact::before, .contact::after {
+  content: ''; position: absolute; left: 0; right: 0; height: calc(var(--tooth) + 4px); pointer-events: none;
+  background: var(--cloth) var(--cloth-x, 0) calc(var(--cloth-y, 0px) + var(--tooth) + 1px) / var(--cloth-size, auto) var(--cotton);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' preserveAspectRatio='none'%3E%3Cpath d='M0 11 10 1 20 11z'/%3E%3C/svg%3E") 50% 0 / calc(var(--tooth) * 2) calc(var(--tooth) + 2px) repeat-x, linear-gradient(#000 0 0) 0 100% / 100% 4px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' preserveAspectRatio='none'%3E%3Cpath d='M0 11 10 1 20 11z'/%3E%3C/svg%3E") 50% 0 / calc(var(--tooth) * 2) calc(var(--tooth) + 2px) repeat-x, linear-gradient(#000 0 0) 0 100% / 100% 4px no-repeat;
+}
+.contact::before { bottom: calc(100% - 3px); }
+.contact::after { top: calc(100% - 3px); transform: scaleY(-1); background-position: var(--cloth-x, 0) calc(var(--cloth-end, 0px) + var(--tooth) + 1px); }
+
+.contact-top { display: grid; gap: 1.25rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.contact-top .status { margin-top: .5rem; font-size: var(--size-body); font-weight: 500; white-space: normal; }
+.contact .status::before { background: var(--silk); }
+.contact .status[data-status="open"]::before { background: #1f7a4d; }
+
+.contact-number { position: relative; display: block; width: fit-content; margin-top: clamp(2.5rem, 5vw, 4.5rem); text-decoration: none; color: var(--silk); }
+.contact-plain { font: 300 min(13vw, 9rem)/1.1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.contact.is-live .contact-plain { position: absolute; inset: 0; opacity: 0; font-size: 1rem; }
+.contact-number canvas, .contact-hoop canvas { display: block; max-width: none; }
+
+.contact-needle { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; visibility: hidden; }
+
+.contact-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: clamp(1.75rem, 3.2vw, 2.75rem); }
+
+.contact-cols { display: grid; gap: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 7vw, 7rem); margin-top: clamp(3.25rem, 6.5vw, 6rem); }
+.contact-list > div { position: relative; padding-block: 1.05rem .85rem; }
+/* A running stitch under every line. The coloured one is pulled through when the line is pointed at. */
+.contact-list > div::before, .contact-list > div::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: repeating-linear-gradient(90deg, rgb(63 13 54 / .36) 0 13px, transparent 13px 21px); }
+.contact-list > div::after { background: repeating-linear-gradient(90deg, var(--thread) 0 13px, transparent 13px 21px); clip-path: inset(0 100% 0 0); transition: clip-path .55s var(--out); }
+.contact-list dt { font-weight: 500; }
+.contact-list dd { margin: 0; display: grid; justify-items: start; }
+/* No flex box here: in Firefox the Thai words are elements of their own (js/app.js), and a flex box would not let the line break between them. */
+.contact-list dd a { position: relative; display: inline-block; padding-block: max(.3rem, (2.75rem - 1.7em) / 2); font: 300 var(--size-lead)/1.7 var(--display); text-decoration: none; overflow-wrap: anywhere; }
+@media (max-width: 599px) { .contact-list dd a:lang(th) { font-size: min(var(--size-lead), 4.8vw); padding-block: max(.45rem, (2.75rem - 1.7em) / 2); } }
+
+/* The code needs four empty squares all round, so that a telephone can read it. */
+.contact-code { margin: 0; justify-self: start; display: grid; grid-template-columns: auto minmax(0, 9em); align-items: end; column-gap: calc(var(--u, 6px) * 5); padding-block: calc(var(--u, 6px) * 2); }
+.contact-hoop { position: relative; width: calc(var(--u, 6px) * 33); height: calc(var(--u, 6px) * 33); color: var(--palm); }
+.contact-hoop svg { position: absolute; inset: calc(var(--u, 6px) * -4); width: calc(100% + var(--u, 6px) * 8); height: calc(100% + var(--u, 6px) * 8); max-width: none; }
+.contact.is-live .contact-hoop svg { opacity: 0; }
+.contact-hoop canvas { position: absolute; left: 0; top: 0; }
+.contact-code figcaption { line-height: 1.5; text-wrap: balance; }
+html[lang="th"] .contact-code figcaption { line-height: 1.75; }
+
+/* Without scripts the number is plain text, and the code is the small drawing itself. */
+.contact-code > svg { display: block; width: 246px; height: 246px; margin: -24px -24px 0; color: var(--palm); }
+html:not(.js) .contact-copy { display: none; }
+/* Windows high contrast mode: letters instead of stitches, and the code keeps its light ground. */
+@media (forced-colors: active) {
+  .contact canvas, .contact-needle { display: none; }
+  .contact.is-live .contact-plain { position: static; opacity: 1; font-size: min(13vw, 9rem); }
+  .contact-hoop svg, .contact.is-live .contact-hoop svg { opacity: 1; forced-color-adjust: none; background: #fff; color: #000; }
+}
+
+@media (hover: hover) and (pointer: fine) { .contact-list > div:hover::after { clip-path: inset(0); } }
+@media (min-width: 600px) { .contact-list > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; padding-block: 1.05rem 1rem; } }
+@media (min-width: 860px) {
+  .contact-top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .contact-cols { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .contact-code { display: block; }
+  .contact-code figcaption { width: min-content; min-width: 100%; margin-top: calc(var(--u, 6px) * 4); }
+}

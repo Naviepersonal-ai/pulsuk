@@ -1,0 +1,150 @@
+/* The pop-up for "somebody else was faster": a swatch of linen with pinked edges and a tailor's tape threaded through it. js/book-taken.js fills it. */
+.taken[open] { position: fixed; inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 1.75rem 1.25rem; display: grid; background: transparent; color: var(--ink); overflow: clip auto; overscroll-behavior: contain; outline: none; }
+.taken::backdrop { background: rgb(10 6 8 / .55); animation: taken-dim .35s ease; }
+.taken.is-closing::backdrop { background: transparent; animation: taken-light .26s ease; }
+@keyframes taken-dim { from { background: transparent; } }
+@keyframes taken-light { from { background: rgb(10 6 8 / .55); } }
+
+.taken-cloth { --tooth: 9px; --linen: #fffdf8 url('../img/cloth-linen.webp') 0 0 / 120px; --pad: clamp(1.25rem, 5vw, 2.75rem);
+  --up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10 10 0 20 10z'/%3E%3C/svg%3E");
+  --down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 10 10 20 0z'/%3E%3C/svg%3E");
+  --left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M10 0 0 10 10 20z'/%3E%3C/svg%3E");
+  --right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0 10 10 0 20z'/%3E%3C/svg%3E");
+  position: relative; margin: auto; width: min(100%, 42rem); padding: calc(var(--pad) * .9) var(--pad) var(--pad); background: var(--linen); box-shadow: 0 1.75rem 4rem -.75rem rgb(10 6 8 / .55), 0 .3rem 1rem rgb(10 6 8 / .25); animation: taken-in .55s cubic-bezier(.32, .72, 0, 1); }
+.taken.is-closing .taken-cloth { animation: taken-out .26s cubic-bezier(.32, .72, 0, 1) forwards; }
+/* Unrolled from the top like the menu, so the message is there first. The room around it is for the teeth and the shadow. */
+@keyframes taken-in { from { clip-path: inset(-1rem -4rem 100%); transform: translateY(-1.25rem); } to { clip-path: inset(-1rem -4rem -6rem); } }
+@keyframes taken-up { from { transform: translateY(105%); } }
+@keyframes taken-down { to { transform: translateY(105%); } }
+@keyframes taken-out { from { clip-path: inset(-1rem -4rem -6rem); } to { clip-path: inset(-1rem -4rem 100%); } }
+/* Cut out with pinking shears. The teeth lie outside, so nothing that moves has to be masked. */
+.taken-cloth::before, .taken-cloth::after { content: ''; position: absolute; pointer-events: none; background: var(--linen); }
+.taken-cloth::before { inset: calc(var(--tooth) * -1 + .5px) 0; --mask: var(--up) 0 0 / calc(var(--tooth) * 2) var(--tooth) round no-repeat, var(--down) 0 100% / calc(var(--tooth) * 2) var(--tooth) round no-repeat; -webkit-mask: var(--mask); mask: var(--mask); }
+.taken-cloth::after { inset: 0 calc(var(--tooth) * -1 + .5px); --mask: var(--left) 0 0 / var(--tooth) calc(var(--tooth) * 2) no-repeat round, var(--right) 100% 0 / var(--tooth) calc(var(--tooth) * 2) no-repeat round; -webkit-mask: var(--mask); mask: var(--mask); }
+
+.taken-title { font-size: clamp(1.7rem, 1.25rem + 2vw, 2.6rem); line-height: 1.16; letter-spacing: -.025em; }
+html[lang="th"] .taken-title { line-height: 1.42; letter-spacing: 0; }
+
+/* ------------------------------------------------------------------ the picture */
+.taken-picture { --tape: 4.1rem; --ball: 6.9rem; position: relative; height: 14.4rem; margin: .4rem 0 1.5rem; transition: opacity .16s ease; }
+.taken-picture.is-turning { opacity: 0; }
+.taken-window { position: absolute; inset: 0; overflow-x: clip; clip-path: inset(-8rem 0 -1rem); }        /* left and right the tape goes on behind the cloth. The first makes sure that nobody can scroll to it */
+.taken-strip { position: absolute; inset: 0; }
+.taken-tape { position: absolute; bottom: .55rem; height: var(--tape); background: repeating-linear-gradient(90deg, rgb(150 84 8 / .1) 0 1px, transparent 1px 3px), repeating-linear-gradient(rgb(255 255 255 / .28) 0 1px, transparent 1px 3px), #ffd873; box-shadow: inset 0 1px rgb(255 255 255 / .55), inset 0 -1.5px rgb(150 84 8 / .4), 0 2px 3px rgb(42 14 38 / .22), 0 9px 16px -6px rgb(42 14 38 / .35); }
+.taken-ticks { position: absolute; inset: 0; overflow: visible; }
+.taken-ticks path { stroke: var(--ink); stroke-width: 1.4; opacity: .78; }
+.taken-tape b { position: absolute; bottom: .28rem; translate: -50% 0; font: 500 .98rem/1.2 var(--text); font-variant-numeric: tabular-nums; }
+.taken-tip { position: absolute; left: -2px; top: -2px; bottom: -2px; width: 8px; border-radius: 1.5px; background: linear-gradient(90deg, #8b7446, #f4dfa6 34%, #c9a35c 62%, #7c6335); box-shadow: 0 1px 2px rgb(42 14 38 / .4); }
+.taken-tip.is-end { left: auto; right: -2px; }
+
+/* The buttonholes it is threaded through. The tape covers the inner half of each. */
+.taken-slit { position: absolute; bottom: 0; left: -8px; width: 16px; height: calc(var(--tape) + 1.1rem); overflow: visible; }
+.taken-slit + .taken-slit { left: auto; right: -8px; }
+.taken-slit rect { x: 4.75px; y: 3px; width: 6.5px; height: calc(100% - 6px); rx: 3.25px; fill: #1d0a1a; stroke: var(--silk); stroke-width: 4.5px; stroke-dasharray: 1.7 .9; }
+.taken-dive { position: absolute; left: 0; bottom: .55rem; width: 1.1rem; height: var(--tape); background: linear-gradient(90deg, rgb(60 22 10 / .62), rgb(60 22 10 / .2) 35%, transparent); opacity: 0; }
+.taken-dive + .taken-dive { left: auto; right: 0; transform: scaleX(-1); }
+.is-in-left .taken-dive:not(.taken-dive + .taken-dive), .is-in-right .taken-dive + .taken-dive { opacity: 1; }
+.is-whole :is(.taken-slit, .taken-dive) { display: none; }
+
+/* pieces of cloth sewn onto the tape */
+.taken-piece { position: absolute; top: -.2rem; height: calc(var(--tape) * .57); }
+.taken-stuff { position: absolute; inset: 0; border-radius: 2px; box-shadow: 0 1px 2.5px rgb(42 14 38 / .45); }
+.is-taken > .taken-stuff { background: url('../img/cloth-check.webp') 0 0 / 96px; }
+.is-closed > .taken-stuff { background: url('../img/cloth-plum.webp') 50% 50% / 64px #4a1040; }        /* one row of its woven diamonds */
+.taken-seam { position: absolute; inset: 0; overflow: visible; }
+.taken-seam g { opacity: 0; } .taken-seam path { stroke: #fffaf0; stroke-width: 2.1; stroke-linecap: round; } .taken-seam .is-under { stroke: rgb(30 6 24 / .55); transform: translate(.4px, 1px); }
+.is-sewn .taken-seam g { opacity: 1; }
+.is-sewing > .taken-stuff { animation: taken-laid .24s var(--out); }
+/* Its point is at the place where it is going in, the rest lies behind. */
+.taken-needle { position: absolute; z-index: 2; left: 0; top: 0; width: 1.7rem; height: 3px; margin: -1.5px 0 0 -1.7rem; transform-origin: 100% 50%; opacity: 0; clip-path: polygon(0 50%, 6% 0, 62% 8%, 100% 50%, 62% 92%, 6% 100%); background: linear-gradient(90deg, transparent 5%, #2a0e26 5% 14%, transparent 14%), linear-gradient(#f6f9fb, #9aa6b0 55%, #4c5761); }
+@keyframes taken-laid { from { opacity: 0; transform: translateY(-14px) rotate(-3deg); } }
+.is-gone { opacity: 0; transition: opacity .2s ease; }
+
+/* yours: basted first, then sewn on in the cloth of that day */
+.is-yours > .taken-stuff { box-shadow: none; background: var(--dye); opacity: 0; transition: opacity .2s ease; }
+.is-yours.is-basted > .taken-stuff { opacity: .2; }
+.is-yours .taken-seam path { stroke: var(--deep); } .is-yours .taken-seam .is-under { stroke: transparent; }
+.is-yours.is-basted .taken-seam g { opacity: 1; transition: opacity .18s ease; }
+.taken-label { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: .1em .75em; font-size: .92rem; font-weight: 600; line-height: 1.5; background: url('../img/label.webp') 50% 50% / 100% 100%; opacity: 0; transition: opacity .2s ease; }
+.is-basted .taken-label { opacity: 1; }
+.is-yours.is-sewn > .taken-stuff { opacity: 1; box-shadow: 0 1px 2.5px rgb(42 14 38 / .45); background: linear-gradient(90deg, rgb(255 255 255 / .34) 50%, transparent 0) 0 0 / 10px 10px, linear-gradient(rgb(255 255 255 / .34) 50%, transparent 0) 0 0 / 10px 10px, var(--dye); animation: taken-laid .22s var(--out); }
+.is-yours.is-sewn .taken-seam path { stroke: #fffaf0; } .is-yours.is-sewn .taken-seam .is-under { stroke: rgb(30 6 24 / .55); }
+
+.taken-way { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.taken-way g { transition: opacity .2s ease; } .taken-way path { fill: none; stroke: var(--ink-soft); stroke-width: 1.8; stroke-linecap: round; opacity: 0; } .taken-way .is-on path { opacity: .75; transition: opacity .06s linear; }
+
+.taken-ball { position: absolute; left: 0; top: 0; height: var(--ball); aspect-ratio: 434 / 597; transform-origin: 50% 100%; will-change: transform; }
+.taken-ball img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.taken-ball img + img { opacity: 0; transition: opacity .16s ease; } .taken-ball.is-changed img + img { opacity: 1; } .taken-ball.is-now img { transition: none; }
+.taken-shade { position: absolute; left: -1.5rem; top: -.2rem; width: 3rem; height: .4rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(42 14 38 / .6), transparent); }
+
+/* two days: two whole tapes, one below the other */
+.taken-picture.is-two { --tape: 2.7rem; --ball: 4rem; }
+.is-two .taken-tape.is-upper { bottom: auto; top: 3.6rem; }
+.is-two .taken-tape b { font-size: .85rem; bottom: .12rem; }
+.is-two .is-closed > .taken-stuff { background-size: 46px; } .is-two .taken-seam path { stroke-width: 1.6; } .is-two .taken-label { display: none; } .is-two .taken-needle { width: 1.2rem; margin-left: -1.2rem; }
+.taken-day { position: absolute; right: 0; bottom: calc(100% + .3rem); font-size: var(--size-small); font-weight: 500; line-height: 1.4; }
+.taken-day.is-left { right: auto; left: 0; }
+
+/* ------------------------------------------------------------------ words and buttons */
+.taken-text { max-width: 33em; }
+.taken-text p + p { margin-top: .45em; }
+.taken-at { font-weight: 500; }
+.taken-note { color: var(--ink-soft); }
+.taken-acts { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.75rem; margin-top: 1.5rem; }
+.taken [hidden] { display: none !important; }
+.taken-acts .button { min-height: 3.5rem; font-size: 1.12em; padding-inline: 1.75em; text-align: center; text-wrap: balance; }
+.taken-acts .link { min-height: 2.75rem; padding-block: .62em .5em; background-position: 0 calc(100% - .35rem); }
+.taken.is-taken .taken-yes { transform: scale(.97); }
+
+/* A phone: the cloth comes up from below, over the whole width. If the words do not fit, they pass behind the buttons. */
+@media (max-width: 559px) {
+  .taken[open] { padding: 1rem 0 0; }
+  .taken-cloth { margin: auto 0 0; padding-bottom: 0; animation-name: taken-up; }
+  .taken.is-closing .taken-cloth { animation-name: taken-down; }
+  .taken-cloth::before { inset: calc(var(--tooth) * -1 + .5px) 0 auto; height: var(--tooth); --mask: var(--up) 0 0 / calc(var(--tooth) * 2) var(--tooth) round no-repeat; }
+  .taken-cloth::after { display: none; }
+  .taken-acts { position: sticky; bottom: 0; z-index: 3; flex-direction: column; align-items: stretch; gap: .35rem; margin: .35rem calc(var(--pad) * -1) 0; padding: .75rem var(--pad) max(.9rem, env(safe-area-inset-bottom)); background: linear-gradient(rgb(255 253 248 / 0), #fffdf8 .75rem); }
+  .taken-acts .button { font-size: 1.06em; padding-inline: .8em; }
+  .taken-acts .link { align-self: center; }
+}
+@media (max-width: 559px) and (max-height: 740px) {
+  .taken-cloth { padding-top: 1rem; }
+  .taken-title { font-size: 1.6rem; }
+  .taken-picture { --tape: 3.5rem; --ball: 5.6rem; height: 11.9rem; margin: .1rem 0 .9rem; }
+  .taken-picture.is-two { --tape: 2.45rem; --ball: 3.4rem; }
+  .is-two .taken-tape.is-upper { top: 3.2rem; }
+  .taken-text { font-size: 1rem; line-height: 1.55; } html[lang="th"] .taken-text { line-height: 1.7; }
+  .taken-text p + p { margin-top: .3em; }
+}
+/* The smallest phones: with two days in the picture, the line about the other place still has to stand above the buttons. */
+@media (max-width: 559px) and (max-height: 600px) {
+  .taken-cloth { padding-top: .8rem; }
+  .taken-title { font-size: 1.4rem; }
+  .taken-picture.is-two { --ball: 3rem; height: 10.3rem; margin-bottom: .6rem; }
+  .is-two .taken-tape.is-upper { top: 2.85rem; }
+  .taken-text { line-height: 1.46; } html[lang="th"] .taken-text { line-height: 1.62; }
+  .taken-acts { gap: .1rem; padding-bottom: max(.5rem, env(safe-area-inset-bottom)); } .taken-acts .button { min-height: 3rem; line-height: 1.3; }
+}
+/* A phone on its side: picture and words next to each other. */
+@media (min-width: 560px) and (max-height: 560px) {
+  .taken[open] { padding: 1rem; }
+  .taken-cloth { display: grid; grid-template: auto 1fr / minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 2.25rem; width: min(100%, 56rem); padding: 1.25rem 1.75rem 1.1rem; }
+  .taken-title { font-size: 1.65rem; }
+  .taken-picture { --tape: 3.5rem; --ball: 5.6rem; height: 12rem; margin: .4rem 0 0; }
+  .taken-picture.is-two { --tape: 2.45rem; --ball: 3.4rem; }
+  .is-two .taken-tape.is-upper { top: 3rem; }
+  .taken-say { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  .taken-text { font-size: 1rem; } .taken-acts { margin-top: 1rem; gap: .3rem 1.25rem; } .taken-acts .button { min-height: 3rem; font-size: 1.05em; padding-inline: 1.3em; }
+}
+@media (min-width: 560px) and (max-height: 400px) {
+  .taken[open] { padding: .85rem; }
+  .taken-cloth { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 1.5rem; padding: .9rem 1.25rem .8rem; }
+  .taken-text { font-size: .95rem; line-height: 1.45; } html[lang="th"] .taken-text { line-height: 1.65; } .taken-text p + p { margin-top: .3em; }
+  .taken-acts { margin-top: .7rem; } .taken-acts .button { min-height: 2.9rem; font-size: 1em; padding-inline: 1em; }
+}
+/* High contrast of the system: the cloth becomes a plain sheet, the picture keeps its colours. */
+@media (forced-colors: active) {
+  .taken-cloth, .taken-acts { background: Canvas; } .taken-cloth { border: 2px solid; } .taken-cloth::before, .taken-cloth::after { display: none; }
+  .taken-picture { forced-color-adjust: none; background: #fffdf8; color: var(--ink); }
+}

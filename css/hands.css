@@ -1,0 +1,119 @@
+/* Massage: a small gallery. Each photograph hangs on the group's own printed cloth, and the wall takes its colour from the picture.
+   With scripts the next wall spreads out from the place where the hands press, like warmth (js/hands.js). */
+.hands {
+  --hem: clamp(.55rem, .95vw, 1rem); --fold: 15px;
+  /* one point of a photograph for each point of the screen: a picture never gets larger than its file can carry */
+  --dot: 1px;
+  position: relative; z-index: 2; color: var(--bone);
+}
+@media (min-resolution: 1.5dppx) { .hands { --dot: .55px; } }
+@media (min-resolution: 2.5dppx) { .hands { --dot: .367px; } }
+.hands :focus-visible { outline-color: var(--gold); }
+
+/* The cloth they sew with is magenta, red, green, blue, brown and purple. Here each is a little deeper, so that the words stand out,
+   and "front" is the brighter edge that runs ahead when a wall opens. */
+.is-magenta { --wall: #8f1259; --front: #cf3c98; }
+.is-crimson { --wall: #ab0f3b; --front: #e8305f; }
+.is-green { --wall: #0b6a62; --front: #1f998a; }
+.is-blue { --wall: #1c4383; --front: #3a78d4; }
+.is-saffron { --wall: #a4430f; --front: #cc6a14; }
+.hands, .is-plum { --wall: #35102f; --front: #8d3f86; }
+.hands, .hands-item, .hands-wall, .hands-front { background: var(--wall) url('../img/cloth-print.webp') 0 0 / 560px 560px; }
+.hands-front { background-color: var(--front); }
+
+/* The two ends of the cloth are folded over and stitched. */
+.hands::before, .hands::after { content: ''; position: absolute; z-index: 3; left: 0; right: 0; height: calc(2 * var(--fold)); pointer-events: none;
+  background: linear-gradient(90deg, transparent 22%, var(--bone) 0 78%, transparent 0) 0 calc(var(--fold) - 1px) / 18px 1.5px repeat-x, rgb(10 6 8 / .2); }
+.hands::before { top: 0; }
+.hands::after { bottom: 0; }
+
+/* ------------------------------------------------------------------ a photograph, sewn on with a hem */
+/* The tallest frame leaves room for the header, which slides in when someone scrolls back up. */
+.hands-photo { --high: min(80vh, 100vh - 2 * var(--header) - 2 * var(--hem) - 2.2rem); position: relative; margin: 0; padding: var(--hem); background: var(--bone); box-shadow: 0 1.2rem 2.6rem -.6rem rgb(10 6 8 / .5), 0 .2rem .5rem rgb(10 6 8 / .22);
+  width: min(100%, var(--high) * var(--whole, var(--ratio)) + 2 * var(--hem), var(--pixels) * var(--dot) + 2 * var(--hem)); }
+/* a smaller photograph gets a broader hem and two details below it ("whole" is the proportion of all three together) */
+.hands-photo.is-small { --hem: clamp(1rem, 3.6vw, 4rem); --whole: .9; display: grid; grid-template-columns: 2fr 1fr; gap: calc(var(--hem) * .4); }
+.hands-photo.is-small > :is(img, .hands-frame):not(.is-bit) { grid-column: 1 / -1; }
+.hands-photo img { width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: cover; }
+/* running stitches, in the colour of the wall */
+.hands-seam { position: absolute; --in: calc(var(--hem) * .5); left: var(--in); top: var(--in); width: calc(100% - 2 * var(--in)); height: calc(100% - 2 * var(--in)); overflow: visible; pointer-events: none; }
+.hands-seam rect { fill: none; stroke: var(--wall); stroke-width: 1.6; stroke-dasharray: 7.5 5; stroke-linecap: round; }
+.hands-photo figcaption { position: absolute; left: 0; top: calc(100% + .75rem); width: max-content; max-width: 100%; }
+
+/* ------------------------------------------------------------------ words */
+.hands-text { --say: min(8.3vw, 15vh, 9rem); }
+.hands-text > :is(h2, h3) { font-size: var(--say); line-height: 1.02; letter-spacing: -.04em; }
+html[lang="th"] .hands-text > :is(h2, h3) { font-size: calc(var(--say) * var(--thai, .72)); line-height: 1.36; letter-spacing: -.015em; }
+/* The Thai names are short words, so they can be nearly as large as the English ones. */
+.hands-list .hands-text { --thai: .86; }
+.hands-book > .hands-text { --thai: 1; }
+.hands-text > .lead { margin-top: 1.1em; max-width: 21em; }
+.hands-book > .hands-text { --say: min(5.5vw, 11vh, 6rem); }
+/* Written like the price sign at the stall, each on one line. "fit" is the largest size at which the longest line still has room. */
+.hands-prices { --fit: 4.4vw; margin: 1.1rem 0 0; font: 300 min(clamp(1.75rem, .9rem + 2.6vw, 3.9rem), var(--fit), 9vh)/1.35 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.hands-prices div { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding-block: .3em; }
+.hands-prices div::after { content: ''; position: absolute; inset: auto 0 0; height: 1.5px; background: var(--gold); transform: scaleX(var(--drawn, 1)); transform-origin: 0 50%; }
+.hands-prices dd { margin: 0; }
+.hands-dated { margin: 1rem 0 2.2rem; }
+.hands-book .hands-text > .lead { margin-top: 0; }
+.hands-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.75rem; margin-top: 1.6rem; }
+
+/* ------------------------------------------------------------------ without scripts, or with less motion: one wall after the other */
+.hands-item { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); column-gap: clamp(1.5rem, 5vw, 5rem); align-items: center; justify-items: center; padding: clamp(4.5rem, 8vw, 7rem) var(--gutter); }
+.hands-item > .hands-text { justify-self: stretch; }
+
+/* ------------------------------------------------------------------ with scripts: the walls lie on top of each other and stay, the words go by */
+.hands.is-live { display: grid; grid-template-columns: minmax(0, 1fr); }
+.is-live > * { grid-area: 1 / 1; }
+.hands-stack { position: sticky; top: 0; align-self: start; height: calc(100vh + var(--more, 0px)); height: calc(100lvh + var(--more, 0px)); overflow: clip; }        /* lvh: the wall also has to fill the window when a phone hides its own bar */
+.hands-front, .hands-room, .hands-wall { position: absolute; inset: 0; }
+.hands-room { display: grid; grid-template: 100vh / 47% 53%; grid-template-rows: 100svh; align-items: center; justify-items: center; }
+.hands-stack.is-below { display: none; }
+/* What hangs on the walls are copies. The photographs themselves stay with their words, for screen readers and for paper. */
+@media screen { .is-live .hands-item > .hands-photo { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } }
+.hands-room .hands-photo { grid-area: 1 / 1; max-width: calc(100% - var(--gutter)); margin-left: var(--gutter); }
+.hands-frame { overflow: clip; }
+.hands-frame img { transform-origin: var(--x) var(--y); }
+:is(.hands-front, .hands-room):not(.is-open) { clip-path: circle(calc(var(--r, 0) * var(--far, 1000) * 1px) at calc(var(--cx, 400) * 1px) calc(var(--cy, 600) * 1px)); }
+.is-covered { visibility: hidden; }
+.is-live .hands-words { position: relative; padding: 15vh var(--gutter) 0 calc(47% + clamp(1.5rem, 5vw, 5rem)); }
+.is-live .hands-item { display: block; min-height: 94vh; padding: 0 0 6vh; background: none; }
+.is-live .hands-text { position: sticky; top: 15vh; min-height: 70vh; display: grid; align-content: center; }
+.is-live .hands-book { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 100%; align-content: center; padding-block: 5rem; margin-top: 8vh; }
+.is-live .hands-book .hands-text { position: static; min-height: 0; display: block; }
+
+/* a phone on its side: there is no height to give away */
+@media (max-height: 599px) { .hands-photo { --high: 80vh; } }
+@supports (height: 1svh) { @media (max-height: 599px) { .hands-photo { --high: 80svh; } } }
+/* and on the smallest screens the one photograph is worth more than the details */
+@media (max-height: 599px), (max-width: 379px) { .is-bit { display: none; } .hands-photo.is-small { --whole: var(--ratio); } }
+
+/* ------------------------------------------------------------------ upright screens: the photograph above, the words below */
+@media (max-aspect-ratio: 11/10) {
+  .hands { --top: 56vh; --hem: clamp(.5rem, 1.4vw, .85rem); --fold: 11px; }
+  .hands-photo { --high: calc(var(--top) - 2 * var(--hem) - 3.25rem); }
+  .hands-text { --say: min(13.4vw, 9vh, 7.5rem); --thai: .86; }
+  .hands-book > .hands-text { --say: min(11.5vw, 7vh, 5.5rem); }
+  .hands-prices { --fit: 7.8vw; }
+  .hands, .hands-item, .hands-wall, .hands-front { background-size: 400px 400px; }
+  /* frame and words share one left edge */
+  .hands-item { grid-template-columns: 1fr; row-gap: 3.5rem; justify-items: start; }
+  .is-live .hands-room { grid-template: var(--top) 1fr / 100%; }
+  .hands-room { justify-items: start; }
+  .hands-room .hands-photo { max-width: calc(100% - 2 * var(--gutter)); }
+  .hands-room figcaption { display: none; }
+  /* The words pass below the photograph, on any wall. So there are walls behind the words, and the upper part of the same walls again in front of them. */
+  .hands-stack.is-below { display: block; }
+  /* The prices need more room than there is below the photograph. The last wall is that much longer, so it lets go of the window in time to take all of it along. */
+  .hands-stack { --more: max(0px, var(--top) + 1.25rem + var(--book, 0px) - 100vh); }
+  .hands-stack:not(.is-below) { z-index: 2; pointer-events: none; -webkit-mask-image: linear-gradient(#000 calc(var(--top) - 1.5rem), transparent var(--top)); mask-image: linear-gradient(#000 calc(var(--top) - 1.5rem), transparent var(--top)); }
+  .is-live .hands-words { z-index: 1; padding: calc(var(--top) + 1.25rem) var(--gutter) 0; }
+  .is-live .hands-item { min-height: 68vh; padding-bottom: 4rem; }
+  .is-live .hands-text { top: calc(var(--top) + 1.25rem); min-height: 0; }
+  .is-live .hands-book { min-height: 0; display: block; margin-top: 0; padding-bottom: 4.5rem; }
+}
+@supports (height: 1svh) { @media (max-aspect-ratio: 11/10) { .hands { --top: 56svh; } .hands-stack { --more: max(0px, var(--top) + 1.25rem + var(--book, 0px) - 100lvh); } } }
+@media (max-aspect-ratio: 11/10) and (min-width: 600px) { .hands { --top: 61svh; } }
+@media (max-height: 479px) { .hands { --fold: 11px; } .hands-photo figcaption { display: none; } }
+/* very large letters: a phrase may break between its words */
+@media (max-width: 17em) { .hands-text .nb { white-space: normal; } }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ไม่มีหน้านี้ There’s no page here</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7fafb">
+<meta name="color-scheme" content="only light">
+<script>
+  /* The language of the link, of the last visit, or the browser's. This page can appear at any address, so <base> says where the website begins: at GitHub Pages in a folder, everywhere else at the top. */
+  document.write('<base href="/' + (/\.github\.io$/.test(location.hostname) ? location.pathname.split('/')[1] + '/' : '') + '">');
+  (function (html) {
+    var wanted = (location.search.match(/[?&]lang=(th|en)\b/) || [])[1], saved;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    html.lang = wanted || (saved === 'th' || saved === 'en' ? saved : /^th/i.test(navigator.language || '') ? 'th' : 'en');
+    document.title = html.lang === 'th' ? 'ไม่มีหน้านี้' : 'There’s no page here';
+    ['fahkwang-300', 'ibm-plex-sans-thai-looped-400', 'ibm-plex-sans-thai-looped-500'].forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/' + f + (html.lang === 'th' ? '-thai' : '-latin') + '.woff2'; document.head.append(l); });
+  })(document.documentElement);
+</script>
+<noscript><base href="/"></noscript>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<style>
+  main { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: start; padding-block: 3rem min(13rem, 42vh); position: relative; overflow: clip; }
+  h1 { max-width: 12em; }
+  .lead { max-width: 24em; margin-top: 1.1rem; }
+  .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; margin-top: 2rem; }
+  /* A seam that stops, with the needle still on the thread. */
+  .seam { position: absolute; inset: auto 0 0; height: min(12rem, 40vh); pointer-events: none; animation: sew 1.5s var(--in-out) .15s both; }
+  .seam svg { position: absolute; left: min(56vw, 100vw - 15.5rem, 72rem); top: 40%; width: 1px; height: 1px; overflow: visible; }
+  @keyframes sew { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { .seam { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="head"><span class="th" lang="th">ไม่มีหน้านี้</span><span class="en" lang="en">There’s no page here</span></h1>
+  <p class="lead"><span class="th" lang="th"><span class="nb">ลิงก์นี้อาจเก่าแล้ว</span> <span class="nb">หรือพิมพ์ผิดไปนิดหนึ่ง</span></span><span class="en" lang="en">The address may be old, or there’s a small mistake in it.</span></p>
+  <p class="ways"><a class="button" href="index.html"><span class="th" lang="th">ไปหน้าแรก</span><span class="en" lang="en">Go to the first page</span></a> <a class="link" href="book.html"><span class="th" lang="th">จองเวลานวด</span><span class="en" lang="en">Book a time</span></a></p>
+  <div class="seam" aria-hidden="true"><svg focusable="false">
+    <defs><linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-2.6" y2="2.6"><stop stop-color="#77838d"/><stop offset=".3" stop-color="#fbfdff"/><stop offset=".55" stop-color="#b3bec7"/><stop offset="1" stop-color="#48535d"/></linearGradient></defs>
+    <g fill="none" stroke="#c4124a" stroke-width="3" stroke-linecap="round"><path stroke-dasharray="15 10" d="M0 0H-4000"/><path d="M0 0C14 0 22 9 38 16C66 29 84 6 66 -4C50 -12 38 12 62 24C82 34 100 22 116 8"/></g>
+    <path transform="translate(116 8)rotate(-24)" fill="url(#steel)" stroke="#282228" stroke-opacity=".55" stroke-width=".4" fill-rule="evenodd" d="M0 0C0 -2.3 2.9 -3.1 9.5 -3.1C15.2 -3.1 19 -2.6 24.8 -2.6L73.9 -2.6C94.1 -2.3 106.4 -.8 112 0C106.4 .8 94.1 2.3 73.9 2.6L24.8 2.6C19 2.6 15.2 3.1 9.5 3.1C2.9 3.1 0 2.3 0 0ZM3.8 0C5.7 -1.3 15.2 -1.3 19 0C15.2 1.3 5.7 1.3 3.8 0Z"/>
+  </svg></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.DS_Store
+# names and telephone numbers
+data/
+# left behind by the tool of Cloudflare
+.wrangler/
+node_modules/

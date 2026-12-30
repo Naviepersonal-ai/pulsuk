@@ -1,0 +1,100 @@
+/* What guests say: the cloth of the compress as the ground, thirteen beans for thirteen reviews, and the quotes on a cord. */
+
+.reviews {
+  position: relative; z-index: 2; overflow: clip; padding-block: var(--space); color: var(--bone);
+  /* js/reviews.js paints the cloth with folds and threads over these flat stripes. Every stripe keeps bone text above 4.5:1. */
+  background: linear-gradient(90deg, #8f1246 0 6%, #c4124a 6% 21%, #a90f42 21% 26%, #c8134b 26% 36%, #7a1146 36% 39%, #561141 39% 49%, #8f1246 49% 54%, #c4124a 54% 71%, #a90f42 71% 75%, #641145 75% 83%, #561141 83% 86%, #be114a 86%) 50% 0 / max(100%, 62rem) 100%;
+}
+.reviews > .wrap, .reviews-line { position: relative; }
+.reviews :focus-visible { outline-color: var(--bone); }
+.reviews ::selection { background: var(--bone); color: var(--plum); }
+.reviews-silk, .reviews-silk canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reviews-shapes { position: absolute; }
+
+/* ------------------------------------------------------------------ the rating
+   The number stands as tall as the chart: its foot is on the seam of the last row. */
+.reviews-rating { --cap: 3rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.5rem, 5.5vw, 6rem); align-items: end; margin-top: clamp(1.5rem, 3vw, 3rem); }
+.reviews-score { display: contents; }
+.reviews-number { grid-column: 1; grid-row: 1 / span 2; font: 300 clamp(12rem, 29vw, 34rem)/.75 var(--display); letter-spacing: -.02em; margin-left: -.04em; margin-bottom: calc(var(--cap) - .015em); white-space: nowrap; overflow: clip; }
+.reviews-number span { display: inline-block; will-change: transform; }
+.reviews-of { grid-column: 2; grid-row: 1; max-width: 15em; text-wrap: balance; }
+.reviews-chart { grid-column: 2; grid-row: 2; position: relative; container-type: inline-size; margin-top: clamp(1.2rem, 2.4vw, 2.4rem); }
+
+/* Beans are measured from the width: ten of them fill the first row. */
+.reviews-rows { --stars: 5.2rem; --d: min(clamp(3.7rem, 3.75vw, 4.5rem), (100cqi - var(--stars)) / 10.6); position: relative; width: calc(var(--stars) + var(--d) * 10.6); }
+.reviews-row { position: relative; display: grid; grid-template-columns: var(--stars) minmax(0, 1fr); align-items: end; height: max(2.35rem, var(--d) * 1.24); }
+.reviews-stars { line-height: 1.5; white-space: nowrap; padding-bottom: .1em; }
+/* A running stitch: the seam the beans lie on. */
+.reviews-row::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: linear-gradient(90deg, var(--bone) 62%, transparent 0) 0 0 / 15px 100% round; clip-path: inset(0 calc((1 - var(--sewn, 1)) * 100%) 0 0); }
+.reviews-beans { position: relative; align-self: stretch; }
+.reviews-beans i { position: absolute; bottom: 3px; left: calc(var(--d) * var(--n, 0)); width: calc(var(--d) * .92); height: calc(var(--d) * .72); border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .4), transparent 46%), var(--grain); box-shadow: 0 0 0 1px rgb(255 226 214 / .55); }
+.reviews-beans i:nth-child(2) { --n: 1.03; } .reviews-beans i:nth-child(3) { --n: 2.06; } .reviews-beans i:nth-child(4) { --n: 3.09; } .reviews-beans i:nth-child(5) { --n: 4.12; }
+.reviews-beans i:nth-child(6) { --n: 5.15; } .reviews-beans i:nth-child(7) { --n: 6.18; } .reviews-beans i:nth-child(8) { --n: 7.21; } .reviews-beans i:nth-child(9) { --n: 8.24; } .reviews-beans i:nth-child(10) { --n: 9.27; }
+.reviews [data-grain="mung"] { --grain: #6f8a35; } .reviews [data-grain="tear"] { --grain: #f3ead8; } .reviews [data-grain="black"] { --grain: #1d1a1e; }
+.reviews [data-grain="soy"] { --grain: #e2c489; } .reviews [data-grain="red"] { --grain: #6e1220; } .reviews [data-grain="rice"] { --grain: #fbfaf4; }
+.reviews.has-beans .reviews-beans i { visibility: hidden; }
+.reviews-pour { position: absolute; left: 0; top: 0; z-index: 1; max-width: none; pointer-events: none; }
+.reviews-shake:not([hidden]) { position: absolute; z-index: 2; inset: 0 0 var(--cap); display: block; width: 100%; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.reviews-chart figcaption { height: var(--cap); display: flex; align-items: end; }
+
+/* ------------------------------------------------------------------ the line
+   --top: where the cord is held. --loop: from the cord down to the eyelet of a label. --sag comes from js/reviews.js.
+   The labels wait beside the page before they swing in. Without the clip Safari would keep that empty space at the end of the row. */
+.reviews-line { --edge: var(--gutter); --top: 24px; --loop: 50px; --rope: 9px; --sag: 0px; margin-top: clamp(3.5rem, 8vw, 8rem); }
+.reviews-line::before { content: ''; position: absolute; inset: calc(var(--top) - var(--rope) / 2) 0 auto; height: var(--rope); background: repeating-linear-gradient(-38deg, #fff 0 3px, #cfc3b2 3px 4px, #f1e9dc 4px 7px); }
+.reviews-line.is-strung::before { display: none; }
+.reviews-cord { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; }
+.reviews-scroller { position: relative; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); overscroll-behavior-x: contain; scrollbar-width: none; outline-offset: -7px; }
+.reviews-scroller::-webkit-scrollbar { display: none; }
+.reviews-scroller.is-driven { scroll-snap-type: none; }
+.reviews-labels { overflow-x: clip; display: flex; align-items: flex-start; gap: clamp(1.1rem, 4.2vw, 4rem); width: max-content; padding: calc(var(--top) + var(--loop) - 9px) var(--edge) calc(var(--sag) + 3.25rem); }
+.reviews-item { position: relative; flex: none; width: min(var(--wide), 82vw); scroll-snap-align: start; }
+.reviews-loop { position: absolute; z-index: 1; left: calc(50% - 14px); top: calc(9px - var(--loop) - 12px); width: 28px; height: 64px; overflow: visible; transform-origin: 14px 12px; }
+
+/* A woven label: cotton ground, a folded hem of the checked cloth, and an eyelet for the loop. */
+.reviews-label {
+  position: relative; padding: 3rem clamp(1.35rem, 2.4vw, 2.1rem) 1.5rem; color: var(--ink); border-radius: 2px; transform-origin: 50% 9px;
+  background: repeating-linear-gradient(90deg, rgb(132 92 70 / .075) 0 1px, transparent 1px 3px), repeating-linear-gradient(rgb(255 255 255 / .55) 0 1px, transparent 1px 3px), var(--bone);
+  box-shadow: .5rem .9rem 1.6rem -.3rem rgb(42 14 38 / .5);
+}
+.reviews-line.is-near :is(.reviews-label, .reviews-loop) { will-change: transform; }
+.reviews-label::before { content: ''; position: absolute; inset: 0 0 auto; height: 1.15rem; border-radius: 2px 2px 0 0; background: radial-gradient(5px 6.5px at 50% 9px, var(--plum) 54%, #fff7ea 58% 94%, transparent 100%), repeating-linear-gradient(135deg, rgb(255 255 255 / .16) 0 1px, transparent 1px 3px), linear-gradient(rgb(255 255 255 / .2), transparent 30% 74%, rgb(42 14 38 / .3)), linear-gradient(transparent 20%, rgb(240 228 200 / .7) 20% 30%, transparent 30% 52%, rgb(143 42 48 / .42) 52% 82%, transparent 82%), linear-gradient(90deg, var(--check)); background-size: auto, auto, auto, auto, 11rem 100%; }
+.reviews-label::after { content: ''; position: absolute; inset: 1.4rem .7rem auto; height: 1.5px; background: linear-gradient(90deg, var(--silk) 62%, transparent 0) 0 0 / 10px 100% round; }
+.reviews-short p { font: 300 clamp(2.1rem, 1.5rem + 1.9vw, 3.3rem)/1.16 var(--display); letter-spacing: -.02em; }
+.reviews-short p:lang(th) { line-height: 1.6; letter-spacing: 0; }
+.reviews-original { margin-top: .8em; font: 400 1rem/1.55 system-ui, sans-serif; color: var(--ink-soft); }
+.reviews-label figcaption { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.1em; margin-top: 1.4rem; color: var(--ink-soft); }
+.reviews-label cite { flex: 1 0 100%; font-style: normal; font-weight: 600; color: var(--silk-deep); }
+.reviews-label cite [lang="uk"] { font-family: system-ui, sans-serif; }
+/* Thai has no spaces between words, and browsers cut some words in two. These stay whole. */
+.reviews-keep, .reviews-label figcaption .small { white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .reviews-scroller { cursor: grab; user-select: none; -webkit-user-select: none; }
+  .reviews-scroller.is-held { cursor: grabbing; }
+}
+
+/* ------------------------------------------------------------------ moving along the line */
+.reviews-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; margin-top: clamp(1rem, 2vw, 2rem); }
+.reviews-arrows { display: flex; flex-wrap: wrap; gap: .75rem; }
+.reviews-arrow { display: grid; place-items: center; width: 5.5rem; height: 3.5rem; border-radius: 3px; box-shadow: inset 0 0 0 1.5px currentColor; transition: transform .16s var(--out), background-color .2s ease, color .2s ease; }
+.reviews-arrow svg { width: 3.5rem; height: 1.5rem; }
+.reviews-arrow:active { transform: scale(.96); }
+.reviews-arrow[aria-disabled="true"] { cursor: default; }
+.reviews-arrow[aria-disabled="true"] svg { opacity: .45; }
+.reviews-source .small { margin-top: .3rem; }
+@media (hover: hover) and (pointer: fine) { .reviews-arrow:not([aria-disabled="true"]):hover { background: var(--bone); color: var(--plum); } }
+
+@media (max-width: 899px) {
+  .reviews-rating { --cap: 2.75rem; column-gap: 1rem; }
+  .reviews-number { grid-row: 1; font-size: 38vw; margin-bottom: 0; }
+  .reviews-of { font-size: min(clamp(1.1rem, 3.3vw, 1.85rem), 5.6vw); }
+  .reviews-chart { grid-column: 1 / -1; margin-top: 2.5rem; }
+  .reviews-rows { --stars: 4.1rem; }
+  .reviews-line { --rope: 8px; }
+}
+@media (max-width: 359px) { .reviews-rating { column-gap: .7rem; } .reviews-number { font-size: 35vw; } }
+@media (max-width: 599px) {
+  .reviews-of .en .reviews-keep { white-space: normal; }
+  .reviews-labels { gap: .9rem; padding-inline: calc((100vw - min(82vw, 25rem)) / 2); }
+  .reviews-item { width: min(82vw, 25rem); scroll-snap-align: center; }
+}

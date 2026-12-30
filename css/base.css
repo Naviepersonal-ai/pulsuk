@@ -1,0 +1,147 @@
+@font-face { font-family: 'Fahkwang'; font-weight: 300; font-display: swap; src: url('../fonts/fahkwang-300-thai.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Fahkwang'; font-weight: 300; font-display: swap; src: url('../fonts/fahkwang-300-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plex Thai'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-sans-thai-looped-400-thai.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Plex Thai'; font-weight: 400; font-display: swap; src: url('../fonts/ibm-plex-sans-thai-looped-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plex Thai'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-sans-thai-looped-500-thai.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Plex Thai'; font-weight: 500; font-display: swap; src: url('../fonts/ibm-plex-sans-thai-looped-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Plex Thai'; font-weight: 600; font-display: swap; src: url('../fonts/ibm-plex-sans-thai-looped-600-thai.woff2') format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Plex Thai'; font-weight: 600; font-display: swap; src: url('../fonts/ibm-plex-sans-thai-looped-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ------------------------------------------------------------------ tokens
+   Every colour comes from something in the workshop. */
+:root {
+  --ink: #2a0e26;          /* the darkest thread in the cloth */
+  --ink-soft: #694d64;
+  --paper: #f7fafb;
+  --mist: #e6f1f7;
+  --line: #cfdce4;
+  --silk: #c4124a;         /* the ball of the compress */
+  --silk-deep: #8f1246;
+  --plum: #3f0d36;
+  --sky: #a5d5ee;          /* the Pulsuk box */
+  --palm: #17564a;
+  --gold: #e8ae45;
+  --night: #0a0608;        /* the backdrop of the studio photographs */
+  --bone: #f6ece6;
+
+  /* the checked cloth round the handle */
+  --check: #5fa5ad 0 14%, #f0e4c8 14% 16%, #5fa5ad 16% 22%, #cf3f35 22% 37%, #f0c878 37% 41%, #cf3f35 41% 47%, #8f2a30 47% 53%, #f0e4c8 53% 57%, #3f8a96 57% 70%, #e8ae45 70% 74%, #3b7472 74% 82%, #d9553f 82% 96%, #f0e4c8 96% 100%;
+
+  --display: 'Fahkwang', 'Plex Thai', 'Thonburi', 'Leelawadee UI', 'Noto Sans Thai', sans-serif;
+  --text: 'Plex Thai', 'Thonburi', 'Leelawadee UI', 'Noto Sans Thai', system-ui, sans-serif;
+
+  --size-small: clamp(.9rem, .87rem + .13vw, 1rem);
+  --size-body: clamp(1.05rem, 1rem + .24vw, 1.2rem);
+  --size-lead: clamp(1.25rem, 1.12rem + .62vw, 1.7rem);
+  --size-title: clamp(1.55rem, 1.3rem + 1.15vw, 2.5rem);
+  --size-head: min(clamp(2.45rem, 1.5rem + 4vw, 5.5rem), 14vw);
+
+  /* One left edge for the whole page. Past 1920 pixels it moves in, so the lines of the page never get longer. */
+  --gutter: max(clamp(1.25rem, 5vw, 5.5rem), (100vw - 120rem) / 2 + 5.5rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --space: clamp(5.5rem, 13vw, 12rem);
+
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --in-out: cubic-bezier(.77, 0, .175, 1);
+  --header: 4.75rem;
+}
+
+/* ------------------------------------------------------------------ reset */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding: calc(var(--header) + 1rem) 0 18vh; background: var(--paper); }
+body {
+  font: 400 var(--size-body)/1.65 var(--text); color: var(--ink); background: var(--paper);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; overflow-x: clip;
+}
+img, svg, canvas, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:is(a, button, label, input, summary) { -webkit-tap-highlight-color: transparent; }        /* every control has its own pressed state */
+:where(ul[class], ol[class]) { list-style: none; padding: 0; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 300; text-wrap: balance; }
+p, li, address, .awards-source { text-wrap: pretty; }
+html[lang="en"] dd { text-wrap: pretty; }
+dialog { border: 0; padding: 0; color: inherit; }
+:focus-visible { outline: 3px solid var(--silk); outline-offset: 4px; border-radius: 2px; }
+/* Places a link jumps to receive the focus, but need no ring around the whole section. The same goes for a button that
+   gets the focus back after a click or a tap (giveFocus in js/app.js). */
+:is(main, section)[tabindex="-1"]:focus-visible, [data-quiet]:focus-visible { outline: none; }
+::selection { background: var(--silk); color: #fff; }
+
+/* ------------------------------------------------------------------ languages
+   Both languages are written in the page, side by side. <html lang> decides which one shows. */
+html[lang="en"] .th, html[lang="th"] .en { display: none !important; }
+html[lang="th"] body { line-height: 1.85; }
+.nb { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ------------------------------------------------------------------ type */
+.head { font-size: var(--size-head); line-height: 1.04; letter-spacing: -.035em; }
+.title { font-size: var(--size-title); line-height: 1.18; letter-spacing: -.02em; }
+.lead { font-size: var(--size-lead); line-height: 1.5; }
+p.lead { text-wrap: balance; }
+.small { font-size: var(--size-small); }
+.soft { color: var(--ink-soft); }
+/* Thai stacks vowels and tone marks above and below, so it needs more room and no tight tracking. */
+html[lang="th"] .head, .head:lang(th) { line-height: 1.34; letter-spacing: -.012em; }
+html[lang="th"] .title, .title:lang(th) { line-height: 1.45; letter-spacing: 0; }
+html[lang="th"] .lead, .lead:lang(th) { line-height: 1.75; }
+.numeral { font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------------ layout */
+.wrap { padding-inline: var(--gutter); }
+.section { padding-block: var(--space); position: relative; }
+.measure { max-width: 34em; }
+
+/* ------------------------------------------------------------------ actions */
+.button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em; isolation: isolate; overflow: clip;
+  min-height: 3.25rem; padding: .7em 1.5em; border-radius: 3px; background: var(--silk); color: #fff;
+  font-weight: 500; line-height: 1.35; text-decoration: none; transition: transform .16s var(--out), background-color .25s ease;
+}
+/* A strip of checked cloth runs along the bottom edge on hover, like the hem of the handle. */
+.button::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 5px; z-index: -1;
+  background: linear-gradient(90deg, var(--check)); background-size: 9rem 100%; transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--out);
+}
+.button:active { transform: scale(.97); }
+.button.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
+.button.light { background: var(--bone); color: var(--plum); }
+.button svg { width: 1.15em; height: 1.15em; flex: none; }
+.link {
+  position: relative; display: inline-block; text-decoration: none; padding-block: .3em; font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; transition: background-size .45s var(--out);
+}
+/* A little more room for a fingertip than the words alone give. */
+.link::after { content: ''; position: absolute; inset: -.35rem -.4rem; }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover::after { transform: scaleX(1); }
+  .button:hover { background-color: var(--silk-deep); }
+  .button.quiet:hover { background-color: var(--ink); color: var(--paper); }
+  .button.light:hover { background-color: #fff; }
+  .link:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+}
+
+/* A button that says "Copied" for a moment. Both words lie in the same place, so it keeps its size. */
+.turn { display: grid; }
+.turn > span { grid-area: 1 / 1; text-align: center; transition: transform .24s var(--out), opacity .16s ease; }
+.turn > span + span { transform: translateY(70%); opacity: 0; }
+.is-done > .turn > span { transform: translateY(-70%); opacity: 0; }
+.is-done > .turn > span + span { transform: none; opacity: 1; }
+
+/* ------------------------------------------------------------------ line reveal
+   js/app.js wraps each visible line while it animates, then puts the original text back. */
+/* A grid, because the margins of plain blocks would merge and push the lines apart. */
+.is-cut { display: grid; }
+.ln { display: block; overflow: clip; overflow-clip-margin: .02em; padding-block: .32em; margin-block: -.32em; }
+.ln > span { display: block; white-space: nowrap; will-change: transform; }
+
+/* Windows high contrast mode takes away backgrounds and shadows, so buttons get an edge. */
+@media (forced-colors: active) { .button { border: 1px solid; } }
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing travels, but colours may still fade. "transition-duration: .01ms" would turn every change of size into a
+     transition, and the page would then find its new height one moment too late. */
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-property: opacity, color, background-color !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,91 @@
+/* The start page, which only the computer that runs the website can see (server/start.html). Paper on the left, and on the right
+   a green cloth with a patch of linen sewn on. The code for the phone is stitched on the linen. */
+.is-start .header { position: absolute; }
+.is-start .header.is-away { transform: none !important; }        /* it simply scrolls along */
+.is-start [hidden] { display: none; }
+.start { display: grid; }
+
+/* ------------------------------------------------------------------ what you can do here */
+.start-here { padding: calc(var(--header) + clamp(3rem, 7vh, 6rem)) var(--gutter) clamp(2.5rem, 6vh, 5rem); }
+/* "Running" and "stopped" lie in the same place, so that nothing below them moves. */
+.start-say { display: grid; }
+.start-say > div { grid-area: 1 / 1; }
+.start-say > [hidden] { display: block; visibility: hidden; }
+.start-say .lead { margin-top: 1.5rem; max-width: 25em; }
+html[lang="th"] .start-say .lead { margin-top: .9rem; }
+.start-acts { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.5rem, 3.4vh, 2.4rem); }
+.start-row { position: relative; margin-top: clamp(1.4rem, 3.2vh, 2.2rem); padding-top: clamp(1.4rem, 3.2vh, 2.2rem); }
+.start-row::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: repeating-linear-gradient(90deg, rgb(63 13 54 / .36) 0 13px, transparent 13px 21px); }
+.start-row .small { max-width: 34em; margin-top: .6rem; line-height: 1.6; }
+html[lang="th"] .start-row .small { line-height: 1.75; }
+.start-list { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+/* A woven label with the code */
+.start-label { display: grid; place-items: center; width: 11.5rem; margin-left: -.2rem; height: 4.1rem; background: url('../img/label.webp') 50% 50% / 100% 100%; }
+.start-label b { font: 300 1.75rem/1 var(--display); letter-spacing: .02em; color: var(--plum); }
+.start-label b span + span { margin-left: .3em; }
+
+/* ------------------------------------------------------------------ the code for the phone
+   --u is one square of the code. Around its 29 squares there are 4 empty ones, or a phone cannot find it, and then the hem. */
+.start-phone {
+  --u: 9px; --u: clamp(7px, round(down, min((100vw - 2 * var(--gutter)) / 40, 12px), 1px), 12px); --hem: calc(var(--u) * 1.5); --side: calc(var(--u) * 40);
+  position: relative; display: grid; justify-content: center; align-content: center; padding: clamp(6.5rem, 15vh, 9rem) var(--gutter) clamp(2.5rem, 6vh, 4.5rem); color: var(--bone);
+  background: linear-gradient(rgb(6 32 26 / .1), rgb(6 32 26 / .34)), url('../img/cloth-palm.webp') 0 0 / 96px var(--palm);
+}
+.start-phone::before { content: ''; position: absolute; inset: 0 0 auto; height: 30px; background: linear-gradient(90deg, transparent 22%, var(--bone) 0 78%, transparent 0) 0 14px / 18px 1.5px repeat-x, rgb(6 20 16 / .24); }
+.start-hold { width: var(--side); }
+.start-patch { position: relative; width: var(--side); height: var(--side); padding: var(--hem); color: var(--ink); background: #fffdf8 url('../img/cloth-linen.webp') 0 0 / 120px; box-shadow: 0 1.2rem 2.6rem -.6rem rgb(10 6 8 / .55), 0 .2rem .5rem rgb(10 6 8 / .25); forced-color-adjust: none; }
+.start-seam { position: absolute; --in: calc(var(--hem) * .56); left: var(--in); top: var(--in); width: calc(100% - 2 * var(--in)); height: calc(100% - 2 * var(--in)); max-width: none; overflow: visible; pointer-events: none; }
+.start-seam rect { fill: none; stroke: rgb(23 86 74 / .5); stroke-width: 1.8; stroke-dasharray: 9 6; stroke-linecap: round; }
+/* The red thread goes round when a phone has opened the website. */
+.start-seam .start-thread { stroke: var(--silk); stroke-width: 2.2; }
+.start-seam .start-way { stroke: #fff; stroke-width: 8; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: butt; transition: stroke-dashoffset .3s var(--out); }
+.start-patch.is-found .start-way { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s var(--in-out); }
+.start-code { width: 100%; height: 100%; transition: opacity .18s ease; }
+.start-code.is-away { opacity: 0; }
+.start-code g path { fill: url(#start-stitch); }
+.start-code.is-sewing g path { animation: start-sew .22s var(--out) both; animation-delay: var(--at); }
+@keyframes start-sew { from { opacity: 0; } }
+.start-none { position: absolute; inset: calc(var(--hem) * 2.5); display: grid; place-items: center; text-align: center; font-size: var(--size-lead); line-height: 1.5; }
+html[lang="th"] .start-none { line-height: 1.75; }
+
+/* Beside a small patch the sentences may be a little wider than it, so that they stay on one line. */
+.start-how, .start-guest { width: max(100%, min(25.5rem, var(--half, 50vw) + var(--side) / 2 - 1.5rem)); }
+.start-how.is-off { visibility: hidden; }
+.start-how { margin-top: 1.5rem; font: 400 1em/1.5 var(--text); text-wrap: pretty; }
+/* Exactly as wide as the patch. js/start.js measures the letters. */
+.start-address { height: calc(var(--side) / 6.6); font: 300 calc(var(--side) / var(--wide, 9.8))/1 var(--display); line-height: calc(var(--side) / 6.6); white-space: nowrap; }
+.start-address span { display: inline-block; margin-left: var(--from, 0); }
+.start-guest { min-height: 3.3em; margin-top: .3rem; }
+html[lang="th"] .start-guest { min-height: 3.7em; }
+.start-guests { position: absolute; left: calc(var(--hem) * 1.2); bottom: calc(100% - 3px); display: flex; align-items: end; }
+.start-guests img { width: auto; height: clamp(3.6rem, calc(var(--u) * 7.4), 5.4rem); margin-right: -.35rem; }
+
+/* The website has stopped: nothing here works any more. */
+.start.is-off :is(.start-acts, .start-row, .start-hold) { opacity: .28 !important; pointer-events: none; transition: opacity .35s ease; }
+
+/* ------------------------------------------------------------------ if the phone cannot open it, and how to stop */
+.start-help { display: grid; gap: 3rem clamp(2rem, 4vw, 4.5rem); padding-block: clamp(1.9rem, 3vw, 2.8rem) clamp(4rem, 7vw, 6rem); }
+.start-tips { display: grid; align-content: start; gap: 1.4rem clamp(2rem, 4vw, 4.5rem); }
+.start-tips h2 { grid-column: 1 / -1; }
+.start-help h3 { font: 500 1em/1.5 var(--text); }
+.start-end h3 { margin-top: 1.4rem; }
+.start-help p { max-width: 30em; font-size: var(--size-small); line-height: 1.65; color: var(--ink-soft); }
+.start-help p { margin-top: .35rem; }
+.start-help p + p { margin-top: .8rem; }
+html[lang="th"] :is(.start-help h3, .start-how) { line-height: 1.75; }
+html[lang="th"] .start-help p { line-height: 1.8; }
+
+@media (min-width: 700px) { .start-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .start { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100vh - 6.5rem); min-height: calc(100svh - 6.5rem); }
+  .start-here { align-self: center; padding-right: clamp(2.5rem, 5vw, 6rem); }
+  .start-say .head { font-size: min(var(--size-head), 5.6vw, 11.5vh); }
+  .start-phone { --u: 9px; --u: clamp(7px, round(down, min((50vw - 6rem) / 40, (100svh - 27rem) / 40), 1px), 12px); --half: 25vw; padding-inline: 3rem; }
+  .start-phone::before { inset: 0 auto 0 0; width: 30px; height: auto; background: linear-gradient(transparent 22%, var(--bone) 0 78%, transparent 0) 14px 0 / 1.5px 18px repeat-y, rgb(6 20 16 / .24); }
+}
+@media (min-width: 1100px) {
+  .start-help { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  .start-end { position: relative; }
+  .start-end::before { content: ''; position: absolute; inset: .5rem auto 0 calc(clamp(2rem, 4vw, 4.5rem) / -2); width: 2px; background: repeating-linear-gradient(rgb(63 13 54 / .36) 0 13px, transparent 13px 21px); }
+}
+@media (prefers-reduced-motion: reduce) { .start-code.is-sewing g path { animation: none; } }
